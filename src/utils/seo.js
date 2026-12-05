@@ -16,7 +16,7 @@ const business = {
   latitude: 28.6692,
   longitude: -81.2081,
   instagram: 'https://www.instagram.com/casabellaoviedoo/',
-  bookingUrl: 'https://abcapp.us/feedback/appointment?appid=v7sc4jT',
+  bookingUrl: 'https://go.glossos.app/casabella-web',
   areaServed: [
     'Oviedo',
     'Orlando',

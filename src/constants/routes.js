@@ -2,7 +2,7 @@ const ROUTES = {
   home: '/',
   services: '/services',
   booking: '/booking',
-  bookingExternal: 'https://abcapp.us/feedback/appointment?appid=v7sc4jT',
+  bookingExternal: 'https://go.glossos.app/casabella-web',
   rewardsExternal: 'https://luxloyaltyapp.com/',
   contactExternal: 'https://www.salonschedules.com/register/tHZA2wJGqJchzHYa1nS3JByAsIh1',
   gallery: '/gallery',
