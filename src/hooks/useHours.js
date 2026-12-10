@@ -10,7 +10,7 @@ const DEFAULT_HOURS = {
   wednesday: '9:30a – 7:00p',
   thursday: '9:30a – 7:00p',
   friday: '9:30a – 7:00p',
-  saturday: '9:30a – 6:00p',
+  saturday: '9:30a – 7:00p',
   sunday: '11:00a – 5:00p',
   note: '',
 };

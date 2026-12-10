@@ -288,7 +288,7 @@ const localBusinessJsonLd = () => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: 'Saturday',
       opens: '09:30',
-      closes: '18:00',
+      closes: '19:00',
     },
     {
       '@type': 'OpeningHoursSpecification',
