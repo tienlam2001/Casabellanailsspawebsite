@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
-import ROUTES from '../constants/routes';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const GREETING_TEXT = 'It is a beautiful day to get your nails done.';
 const DANCE_MS = 1600;
@@ -13,6 +13,7 @@ const canAnimate = () => (
 
 const SiteMascot = () => {
   const location = useLocation();
+  const bookingUrl = useBookingUrl();
   const [enabled] = useState(canAnimate);
   const [mode, setMode] = useState('idle');
   const lastSectionRef = useRef(null);
@@ -71,7 +72,7 @@ const SiteMascot = () => {
       {mode === 'greeting' ? (
         <div className="site-mascot-bubble" role="status">
           <span>{GREETING_TEXT}</span>
-          <Link to={ROUTES.bookingExternal} className="site-mascot-bubble-cta">
+          <Link to={bookingUrl} className="site-mascot-bubble-cta">
             Book Now
           </Link>
         </div>

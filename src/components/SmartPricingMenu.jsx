@@ -1,10 +1,11 @@
 import { useId, useState } from 'react';
 import { searchServices } from '../utils/serviceSearch';
-import ROUTES from '../constants/routes';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const suggestions = ['Manicure', 'Pedicure', 'Gel', 'Dip', 'Waxing'];
 
 export default function SmartPricingMenu({ services }) {
+  const bookingUrl = useBookingUrl();
   const [query, setQuery] = useState('');
   const inputId = useId();
   const results = searchServices(services, query);
@@ -36,7 +37,7 @@ export default function SmartPricingMenu({ services }) {
             <div className="smart-pricing-details">
               <p>{service.shortDescription}</p>
               <p>{service.duration}</p>
-              <a href={ROUTES.bookingExternal} className="btn btn-secondary">Book Online</a>
+              <a href={bookingUrl} className="btn btn-secondary">Book Online</a>
             </div>
           </details>
         ))}

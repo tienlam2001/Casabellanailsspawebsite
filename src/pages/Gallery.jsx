@@ -8,8 +8,10 @@ import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
 import { getGalleryImages } from '../utils/adminApi';
 
 import { getDefaultGallery } from '../utils/defaultGallery';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const Gallery = () => {
+  const bookingUrl = useBookingUrl();
   useEffect(() => {
     setPageSeo({
       title: 'Nail Gallery in Oviedo, FL Near Orlando',
@@ -308,7 +310,7 @@ const Gallery = () => {
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <Button to={ROUTES.bookingExternal} variant="secondary">
+            <Button to={bookingUrl} variant="secondary">
               Book Now
             </Button>
             <Button to={ROUTES.contactExternal} variant="ghost" className="btn-ghost" style={{ color: '#fff' }}>
@@ -337,7 +339,7 @@ const Gallery = () => {
               <p className="muted">
                 Clean prep, premium finishes, and a calm atmosphere in Oviedo, Florida.
               </p>
-              <Button to={ROUTES.bookingExternal}>Request This Look</Button>
+              <Button to={bookingUrl}>Request This Look</Button>
             </div>
           </div>
         ) : null}

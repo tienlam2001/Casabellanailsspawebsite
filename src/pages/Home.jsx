@@ -12,6 +12,8 @@ import { setFaqJsonLd, setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
 import { getPromotions } from '../utils/adminApi';
 import useServices from '../hooks/useServices';
 import MobileHomePanels from '../components/MobileHomePanels';
+import useBookingUrl from '../hooks/useBookingUrl';
+import { getBookingUrl } from '../utils/bookingParams';
 import logo from '../assets/casalogo.png';
 import nail1 from '../assets/nails/Nail1.png';
 import nail2 from '../assets/nails/Nail2.png';
@@ -104,6 +106,7 @@ const localFaqs = [
 
 const Home = () => {
   const services = useServices();
+  const bookingUrl = useBookingUrl();
   const [promotions, setPromotions] = useState([]);
   const [promotionsLoaded, setPromotionsLoaded] = useState(false);
   const [showBookingPromo, setShowBookingPromo] = useState(false);
@@ -199,7 +202,8 @@ const Home = () => {
   }, [promotions]);
 
   const continueToBooking = () => {
-    window.location.href = ROUTES.bookingExternal;
+    // Computed at click time so the latest current/stored ad params are used.
+    window.location.href = getBookingUrl();
   };
 
   const findActivePromotion = (items) => {
@@ -261,7 +265,7 @@ const Home = () => {
             Welcome. Book your relaxing nail and spa visit in Oviedo.
           </p>
           <div className="mobile-app-actions" aria-label="Primary actions">
-            <a className="mobile-app-action mobile-app-action-primary" href={ROUTES.bookingExternal} onClick={handleMobileBooking} aria-busy={bookingGateBusy}>
+            <a className="mobile-app-action mobile-app-action-primary" href={bookingUrl} onClick={handleMobileBooking} aria-busy={bookingGateBusy}>
               {bookingGateBusy ? 'Checking Offers...' : 'Book Online'}
             </a>
             <button type="button" className="mobile-app-action" data-mobile-panel="pricing">
@@ -328,7 +332,7 @@ const Home = () => {
               Casabella Nail & Spa is a modern, immaculate studio near Clayton Crossing, just a short drive from Orlando, delivering tailored manicures, spa pedicures, acrylic nails, dip powder, Gel-X, builder gel, nail art, waxing, and calming massage.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <Button to={ROUTES.bookingExternal} variant="primary">
+              <Button to={bookingUrl} variant="primary">
                 Book Now
               </Button>
               <Button to={ROUTES.services} variant="secondary">
@@ -532,7 +536,7 @@ const Home = () => {
             <Button to={ROUTES.services} variant="secondary">
               View All Services
             </Button>
-            <Button to={ROUTES.bookingExternal}>Book Now</Button>
+            <Button to={bookingUrl}>Book Now</Button>
           </div>
         </div>
       </Section>
@@ -652,7 +656,7 @@ const Home = () => {
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <Button to={ROUTES.bookingExternal} variant="secondary">
+            <Button to={bookingUrl} variant="secondary">
               Book Now
             </Button>
             <Button to={ROUTES.contact} variant="ghost" className="btn-ghost" style={{ color: '#fff' }}>

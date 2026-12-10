@@ -6,6 +6,7 @@ import Button from '../components/Button';
 import ROUTES from '../constants/routes';
 import { setArticleJsonLd, setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
 import useBlogPosts from '../hooks/useBlogPosts';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const renderContent = (content) => {
   const lines = content.split('\n');
@@ -30,6 +31,7 @@ const renderContent = (content) => {
 
 const BlogPost = () => {
   const { slug } = useParams();
+  const bookingUrl = useBookingUrl();
   const posts = useBlogPosts();
   const post = useMemo(() => posts.find((item) => item.slug === slug), [posts, slug]);
 
@@ -121,7 +123,7 @@ const BlogPost = () => {
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <Button to={ROUTES.bookingExternal}>Book Now</Button>
+            <Button to={bookingUrl}>Book Now</Button>
             <Button to={ROUTES.services} variant="secondary">
               Services
             </Button>

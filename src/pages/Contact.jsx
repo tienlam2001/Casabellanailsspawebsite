@@ -8,6 +8,7 @@ import { validateContact } from '../utils/validators';
 import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
 import { createContactMessage } from '../utils/adminApi';
 import useHours, { weekdayGroups } from '../hooks/useHours';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const initialForm = {
   fullName: '',
@@ -17,6 +18,7 @@ const initialForm = {
 };
 
 const Contact = () => {
+  const bookingUrl = useBookingUrl();
   useEffect(() => {
     setPageSeo({
       title: 'Contact Oviedo Nail Salon Near Orlando',
@@ -81,7 +83,7 @@ const Contact = () => {
                   Our team will respond soon. For immediate questions, call (321) 444-6297.
                 </p>
                 <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Button to={ROUTES.bookingExternal}>Book an appointment</Button>
+                  <Button to={bookingUrl}>Book an appointment</Button>
                   <Button variant="secondary" onClick={() => setSubmitted(false)}>
                     Send another note
                   </Button>
@@ -176,7 +178,7 @@ const Contact = () => {
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.9rem' }}>
-                <Button to={ROUTES.bookingExternal}>Book Now</Button>
+                <Button to={bookingUrl}>Book Now</Button>
                 <Button to={ROUTES.services} variant="secondary">
                   Services
                 </Button>

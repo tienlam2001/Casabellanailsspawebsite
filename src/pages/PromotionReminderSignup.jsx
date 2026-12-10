@@ -7,6 +7,7 @@ import ROUTES from '../constants/routes';
 import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
 import { validatePromotionReminderSignup } from '../utils/validators';
 import { createPromotionReminderSignup } from '../utils/adminApi';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const initialForm = {
   firstName: '',
@@ -17,6 +18,7 @@ const initialForm = {
 };
 
 const PromotionReminderSignup = () => {
+  const bookingUrl = useBookingUrl();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -81,7 +83,7 @@ const PromotionReminderSignup = () => {
                 You have opted in to receive Casabella Nail & Spa promotional text messages. Welcome!
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                <Button to={ROUTES.bookingExternal}>Book an appointment</Button>
+                <Button to={bookingUrl}>Book an appointment</Button>
                 <Button type="button" variant="secondary" onClick={() => setSubmitted(false)}>
                   Add another signup
                 </Button>

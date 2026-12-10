@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import Button from './Button';
 import ROUTES from '../constants/routes';
 import useHours, { weekdayGroups } from '../hooks/useHours';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const Footer = () => {
+  const bookingUrl = useBookingUrl();
   const hours = useHours();
   const weekdays = weekdayGroups(hours);
 
@@ -17,7 +19,7 @@ const Footer = () => {
           <p className="muted">
             Clean, luxurious nail care and spa rituals crafted for Oviedo, Florida.
           </p>
-          <Button to={ROUTES.bookingExternal} variant="primary" className="mt-2">
+          <Button to={bookingUrl} variant="primary" className="mt-2">
             Book Now
           </Button>
         </div>

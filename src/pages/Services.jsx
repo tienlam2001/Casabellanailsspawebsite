@@ -15,6 +15,7 @@ import {
   updateServicePrices,
   createService,
 } from '../utils/adminApi';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const ADMIN_SESSION_KEY = 'adminSession';
 const CATEGORY_ORDER = [
@@ -45,6 +46,7 @@ const initialCategory = () =>
     : 'All';
 
 const Services = () => {
+  const bookingUrl = useBookingUrl();
   const [services, setServices] = useState(() => getVisibleServices(staticServices));
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [editingKey, setEditingKey] = useState('');
@@ -399,7 +401,7 @@ const Services = () => {
             </p>
             <p>Choose your service list, then add preferences during booking notes. We serve Oviedo, Winter Springs, Chuluota, Geneva, Orlando, and nearby Seminole County communities.</p>
           </div>
-          <Button to={ROUTES.bookingExternal}>Request Booking</Button>
+          <Button to={bookingUrl}>Request Booking</Button>
         </div>
       </Section>
     </div>

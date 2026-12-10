@@ -6,8 +6,10 @@ import Button from '../components/Button';
 import ROUTES from '../constants/routes';
 import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
 import useBlogPosts from '../hooks/useBlogPosts';
+import useBookingUrl from '../hooks/useBookingUrl';
 
 const BlogList = () => {
+  const bookingUrl = useBookingUrl();
   const postsData = useBlogPosts();
 
   useEffect(() => {
@@ -82,7 +84,7 @@ const BlogList = () => {
                 Cleanliness-first manicures, spa pedicures, and restorative treatments.
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.75rem' }}>
-                <Button to={ROUTES.bookingExternal}>Book Now</Button>
+                <Button to={bookingUrl}>Book Now</Button>
                 <Button to={ROUTES.services} variant="secondary">
                   Services
                 </Button>
