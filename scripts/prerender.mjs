@@ -248,7 +248,10 @@ const main = async () => {
   for (const snap of snapshots) {
     await writeFile(path.join(DIST, snap.file), snap.html, 'utf8');
   }
-  await writeFile(path.join(DIST, '_redirects'), `/* /${SHELL_NAME} 200\n`, 'utf8');
+  // Scoped rewrites only. A catch-all `/*` rewrite on Cloudflare Pages overrides real files
+  // and loops on the .html -> extensionless 308, so unknown paths use Pages' SPA fallback (index.html).
+  const SHELL_PATH = `/${SHELL_NAME.replace(/\.html$/, '')}`;
+  await writeFile(path.join(DIST, '_redirects'), `/blog/* ${SHELL_PATH} 200\n/admin/* ${SHELL_PATH} 200\n`, 'utf8');
 
   const rows = snapshots.map((s) => ({
     route: s.route,
@@ -261,7 +264,7 @@ const main = async () => {
   }));
   console.log(`\n[prerender] Chromium: ${executablePath || 'playwright default'}`);
   console.table(rows);
-  console.log(`[prerender] dist/${SHELL_NAME} = clean SPA shell; dist/_redirects -> /* /${SHELL_NAME} 200`);
+  console.log(`[prerender] dist/${SHELL_NAME} = clean SPA shell; dist/_redirects -> /blog/* and /admin/* rewrite to the shell`);
   if (blocked.size) {
     console.log('[prerender] blocked third-party requests:');
     blocked.forEach(({ count, sample }, host) => console.log(`  ${host} x${count}  e.g. ${sample}`));

@@ -2,7 +2,7 @@
   "source": "https://firestore.googleapis.com/v1/projects/salonscheduler-5f516/databases/(default)/documents/artifacts/default-app-id/users/BpnhVIHQGrXkaLRrxZUbAC6PMea2/serviceCategories?pageSize=300",
   "project": "salonscheduler-5f516",
   "path": "artifacts/default-app-id/users/BpnhVIHQGrXkaLRrxZUbAC6PMea2/serviceCategories",
-  "fetchedAt": "2026-12-16T00:18:54.758Z",
+  "fetchedAt": "2026-12-16T00:36:53.492Z",
   "categories": [
     {
       "id": "6WqA7HcXt2QQNmX86paW",
