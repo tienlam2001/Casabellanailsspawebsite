@@ -1,10 +1,10 @@
 const business = {
-  name: 'Casabella Nail & Spa',
+  name: 'Casabella Nails & Spa',
   alternateName: 'Casabella Nail Spa Oviedo',
   siteUrl: 'https://www.casabellanailspaoviedo.com',
-  title: 'Casabella Nail & Spa | Nail Salon in Oviedo, FL Near Orlando',
+  title: 'Casabella Nails & Spa | Nail Salon in Oviedo, FL',
   description:
-    'Casabella Nail & Spa is a nail salon in Oviedo, FL, a short drive from Orlando, offering manicures, pedicures, acrylic nails, dip powder, builder gel, Gel-X, nail art, waxing, and spa treatments.',
+    'Casabella Nails & Spa is a nail salon in Oviedo, FL for manicures, pedicures, gel nails, acrylic and dip powder nails. Book online or call (321) 444-6297.',
   phone: '+1-321-444-6297',
   email: 'oviedonail@gmail.com',
   image: '/casabella.png',
@@ -13,9 +13,12 @@ const business = {
   region: 'FL',
   postalCode: '32765',
   country: 'US',
-  latitude: 28.6692,
-  longitude: -81.2081,
+  latitude: 28.620442,
+  longitude: -81.260333,
   instagram: 'https://www.instagram.com/casabellaoviedoo/',
+  facebook: 'https://www.facebook.com/920218147843902',
+  mapUrl:
+    'https://www.google.com/maps/search/?api=1&query=Casabella%20Nails%20%26%20Spa%2C%202871%20Clayton%20Crossing%20Way%20%231033%2C%20Oviedo%2C%20FL%2032765',
   bookingUrl: 'https://go.glossos.app/casabella-web',
   areaServed: [
     'Oviedo',
@@ -149,6 +152,11 @@ const getBreadcrumbName = (segment) => {
     'promotion-reminders': 'Promotion Reminders',
     blog: 'Blog',
     contact: 'Contact',
+    'pedicure-oviedo-fl': 'Pedicures in Oviedo, FL',
+    'manicure-oviedo-fl': 'Manicures in Oviedo, FL',
+    'gel-nails-oviedo-fl': 'Gel Nails in Oviedo, FL',
+    'acrylic-nails-oviedo-fl': 'Acrylic Nails in Oviedo, FL',
+    'dip-powder-nails-oviedo-fl': 'Dip Powder Nails in Oviedo, FL',
   };
   return names[segment] || segment.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 };
@@ -225,10 +233,26 @@ const setPageSeo = ({ title, description, path, robots = 'index, follow', keywor
   setWebsiteJsonLd();
   setWebPageJsonLd({ title: fullTitle, description, path: pagePath });
   setBreadcrumbJsonLd(pagePath);
+  // Page-specific structured data is cleared on every navigation; the page that owns it
+  // (Home for local-business, service pages for service/faq, etc.) sets it again after this call.
+  clearJsonLd('local-business');
+  clearJsonLd('service');
   clearJsonLd('faq');
   clearJsonLd('service-catalog');
   clearJsonLd('article');
 };
+
+// Service pages that have a dedicated landing page; used to link makesOffer items.
+const servicePageOffers = [
+  { name: 'Manicure', path: '/manicure-oviedo-fl' },
+  { name: 'Pedicure', path: '/pedicure-oviedo-fl' },
+  { name: 'Acrylic nails', path: '/acrylic-nails-oviedo-fl' },
+  { name: 'Dip powder nails', path: '/dip-powder-nails-oviedo-fl' },
+  { name: 'Builder gel', path: '/gel-nails-oviedo-fl' },
+  { name: 'Gel-X extensions', path: '/gel-nails-oviedo-fl' },
+  { name: 'Nail art' },
+  { name: 'Waxing' },
+];
 
 const localBusinessJsonLd = () => ({
   '@context': 'https://schema.org',
@@ -243,10 +267,7 @@ const localBusinessJsonLd = () => ({
   telephone: business.phone,
   email: business.email,
   priceRange: '$$',
-  currenciesAccepted: 'USD',
-  paymentAccepted: 'Cash, Credit Card, Debit Card',
-  slogan: 'Luxury nail and spa care in Oviedo, Florida',
-  sameAs: [business.instagram],
+  sameAs: [business.instagram, business.facebook],
   address: {
     '@type': 'PostalAddress',
     streetAddress: business.streetAddress,
@@ -260,8 +281,7 @@ const localBusinessJsonLd = () => ({
     latitude: business.latitude,
     longitude: business.longitude,
   },
-  hasMap:
-    'https://www.google.com/maps/search/?api=1&query=2871%20Clayton%20Crossing%20Way%20%231033%2C%20Oviedo%2C%20FL%2032765',
+  hasMap: business.mapUrl,
   potentialAction: {
     '@type': 'ReserveAction',
     target: business.bookingUrl,
@@ -297,26 +317,62 @@ const localBusinessJsonLd = () => ({
       closes: '17:00',
     },
   ],
-  makesOffer: [
-    'Manicure',
-    'Pedicure',
-    'Acrylic nails',
-    'Dip powder nails',
-    'Builder gel',
-    'Gel-X extensions',
-    'Nail art',
-    'Waxing',
-  ].map((name) => ({
+  makesOffer: servicePageOffers.map(({ name, path }) => ({
     '@type': 'Offer',
     itemOffered: {
       '@type': 'Service',
       name,
+      ...(path ? { url: absoluteUrl(path) } : {}),
       areaServed: ['Oviedo, FL', 'Orlando, FL'],
     },
   })),
 });
 
 const setLocalBusinessJsonLd = () => setJsonLd('local-business', localBusinessJsonLd());
+
+/**
+ * Service JSON-LD for a single service landing page.
+ * `offers` is a list of { name, price } taken from the booking menu data.
+ */
+const setServiceJsonLd = ({ name, serviceType, description, path, offers = [] }) => {
+  const prices = offers.map((offer) => offer.price);
+  setJsonLd('service', {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${absoluteUrl(path)}#service`,
+    name,
+    serviceType,
+    description,
+    url: absoluteUrl(path),
+    areaServed: {
+      '@type': 'City',
+      name: 'Oviedo, FL',
+    },
+    provider: {
+      '@type': 'NailSalon',
+      '@id': `${absoluteUrl('/')}#nailsalon`,
+      name: business.name,
+    },
+    ...(offers.length
+      ? {
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'USD',
+            lowPrice: Math.min(...prices),
+            highPrice: Math.max(...prices),
+            offerCount: offers.length,
+            offers: offers.map((offer) => ({
+              '@type': 'Offer',
+              name: offer.name,
+              price: offer.price,
+              priceCurrency: 'USD',
+              url: absoluteUrl(path),
+            })),
+          },
+        }
+      : {}),
+  });
+};
 
 const setFaqJsonLd = (faqs) =>
   setJsonLd('faq', {
@@ -397,6 +453,7 @@ export {
   setRobotsMeta,
   setPageSeo,
   setLocalBusinessJsonLd,
+  setServiceJsonLd,
   setFaqJsonLd,
   setServiceCatalogJsonLd,
   setArticleJsonLd,

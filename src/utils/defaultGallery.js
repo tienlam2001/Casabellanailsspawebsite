@@ -1,5 +1,6 @@
-const nailModules = import.meta.glob('../assets/nails/*.{png,jpg,jpeg,webp}', { eager: true });
-const interiorModules = import.meta.glob('../assets/interior/*.{png,jpg,jpeg,webp}', { eager: true });
+// Only the optimized WebP copies are bundled; the original PNG/JPEG files stay in src/assets as sources.
+const nailModules = import.meta.glob('../assets/nails/*.webp', { eager: true });
+const interiorModules = import.meta.glob('../assets/interior/*.webp', { eager: true });
 
 const mapImgs = (mods) =>
   Object.entries(mods).map(([path, module]) => ({

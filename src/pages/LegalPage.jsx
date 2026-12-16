@@ -12,17 +12,17 @@ const LegalPage = ({ type }) => {
   useEffect(() => {
     setPageSeo({
       title,
-      description: `${title} for Casabella Nail & Spa, including our promotional text messaging program.`,
+      description: `${title} for Casabella Nails & Spa, including our promotional text messaging program.`,
       path: isPrivacy ? ROUTES.privacy : ROUTES.terms,
     });
   }, [isPrivacy, title]);
 
   return (
-    <Section title={title} description="Effective October 9, 2026">
+    <Section titleAs="h1" title={title} description="Effective October 9, 2026">
       <Card className="legal-content">
         {isPrivacy ? (
           <>
-            <p>Casabella Nail &amp; Spa respects your privacy. This policy explains how we collect and use information you provide through our website and promotional text messaging signup.</p>
+            <p>Casabella Nails &amp; Spa respects your privacy. This policy explains how we collect and use information you provide through our website and promotional text messaging signup.</p>
             <h3>Information we collect</h3>
             <p>When you join our text program, we collect the name, email address, mobile phone number, consent status, signup source, and signup time you provide.</p>
             <h3>How we use information</h3>
@@ -34,9 +34,9 @@ const LegalPage = ({ type }) => {
           </>
         ) : (
           <>
-            <p>These terms govern the Casabella Nail &amp; Spa promotional text messaging program.</p>
+            <p>These terms govern the Casabella Nails &amp; Spa promotional text messaging program.</p>
             <h3>Program description</h3>
-            <p>By actively checking the consent box and submitting the signup form, you agree to receive recurring promotional text messages from Casabella Nail &amp; Spa about salon specials, seasonal offers, and appointment opportunities at the mobile number provided.</p>
+            <p>By actively checking the consent box and submitting the signup form, you agree to receive recurring promotional text messages from Casabella Nails &amp; Spa about salon specials, seasonal offers, and appointment opportunities at the mobile number provided.</p>
             <h3>Frequency and charges</h3>
             <p>Message frequency varies. Message and data rates may apply. Your wireless carrier is not responsible for delayed or undelivered messages.</p>
             <h3>Opting out and help</h3>

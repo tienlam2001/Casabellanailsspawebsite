@@ -56,7 +56,7 @@ const InstagramFeed = ({ posts }) => {
             rel="noreferrer"
             aria-label={`Open Instagram post preview ${index + 1}`}
           >
-            <img src={post.image} alt={post.title} />
+            <img src={post.image} alt={post.title} loading="lazy" decoding="async" />
             <span className="instagram-preview-overlay">
               <span className="instagram-preview-label">@casabellaoviedoo</span>
               <span className="instagram-preview-title">{post.title}</span>

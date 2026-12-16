@@ -4,7 +4,7 @@ import Section from '../components/Section';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import ROUTES from '../constants/routes';
-import { setArticleJsonLd, setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { setArticleJsonLd, setPageSeo } from '../utils/seo';
 import useBlogPosts from '../hooks/useBlogPosts';
 import useBookingUrl from '../hooks/useBookingUrl';
 
@@ -41,15 +41,14 @@ const BlogPost = () => {
         title: post.title,
         description: post.excerpt,
         path: `${ROUTES.blog}/${post.slug}`,
-        keywords: [...(post.tags || []), 'Oviedo nail salon', 'nail care tips', 'Casabella Nail & Spa'].join(', '),
+        keywords: [...(post.tags || []), 'Oviedo nail salon', 'nail care tips', 'Casabella Nails & Spa'].join(', '),
       });
-      setLocalBusinessJsonLd();
       setArticleJsonLd(post);
     } else {
       setPageSeo({
         title: 'Post not found',
         description:
-          'Browse Casabella Nail & Spa articles for Oviedo nail care, manicure, pedicure, and spa guidance.',
+          'Browse Casabella Nails & Spa articles for Oviedo nail care, manicure, pedicure, and spa guidance.',
         path: `${ROUTES.blog}/${slug || ''}`,
         robots: 'noindex, follow',
       });
@@ -78,7 +77,7 @@ const BlogPost = () => {
       <Section
         eyebrow="Journal"
         title={post.title}
-        description="Calm, premium guidance from Casabella Nail & Spa in Oviedo, Florida."
+        description="Calm, premium guidance from Casabella Nails & Spa in Oviedo, Florida."
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', color: 'rgba(31,41,51,0.7)' }}>
           <span className="pill" style={{ background: 'rgba(216,182,103,0.12)' }}>
@@ -118,7 +117,7 @@ const BlogPost = () => {
               Visit us
             </p>
             <p style={{ margin: 0 }}>
-              Casabella Nail & Spa · Oviedo, Florida <br />
+              Casabella Nails & Spa · Oviedo, Florida <br />
               Clean, luxurious manicures and spa pedicures.
             </p>
           </div>

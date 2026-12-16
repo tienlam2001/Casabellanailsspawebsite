@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* Google Fonts are loaded non-blocking from index.html (preload + onload swap). */
 
 :root {
   --sand-50: #fffdf9;
@@ -3170,14 +3170,24 @@ img {
     box-shadow: 0 18px 42px rgba(195, 159, 73, 0.16);
   }
 
-  .mobile-app-card h1 {
+  .mobile-app-card .mobile-app-title {
     margin: 0;
     max-width: 11ch;
     font-family: 'Playfair Display', serif;
     font-size: clamp(2.15rem, 9vw, 3.5rem);
+    font-weight: 700;
     line-height: 0.98;
     letter-spacing: 0;
     color: var(--ink-900);
+  }
+
+  .mobile-app-card .mobile-app-tagline {
+    margin: 0.45rem 0 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(76, 85, 99, 0.78);
   }
 
   .mobile-app-welcome {
@@ -3443,8 +3453,13 @@ img {
     border-radius: 18px;
   }
 
-  .mobile-app-card h1 {
+  .mobile-app-card .mobile-app-title {
     font-size: clamp(1.9rem, 8vw, 2.35rem);
+  }
+
+  .mobile-app-card .mobile-app-tagline {
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
   }
 
   .mobile-app-welcome {
@@ -3567,4 +3582,360 @@ img {
 }
 @media (prefers-reduced-motion: reduce) {
   .mobile-home-panel, .mobile-home-front { transition: none; }
+}
+
+/* ---------- Services dropdown (desktop) + service links (mobile menu) ---------- */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 30;
+  min-width: 220px;
+  margin-top: 0.6rem;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+
+/* Invisible bridge so the pointer can travel from the link to the menu. */
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.7rem;
+  height: 0.7rem;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav-dropdown-heading {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(76, 85, 99, 0.8);
+}
+
+.nav-dropdown-link {
+  display: block;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(32, 38, 48, 0.86);
+  white-space: nowrap;
+}
+
+.nav-dropdown-link:hover,
+.nav-dropdown-link:focus-visible,
+.nav-dropdown-link.active {
+  background: var(--sand-100);
+  color: var(--gold-500);
+}
+
+.nav-mobile-services {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0 0.25rem 0.85rem;
+  border-left: 2px solid var(--line);
+}
+
+.nav-mobile-services .nav-dropdown-heading {
+  margin-bottom: 0.1rem;
+}
+
+/* ---------- Footer links ---------- */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  .footer-grid {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
+
+/* ---------- Lazy Google map ---------- */
+.lazy-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sand-100);
+}
+
+.lazy-map-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.lazy-map-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--ink-700);
+}
+
+.lazy-map-placeholder p {
+  margin: 0;
+}
+
+.lazy-map-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.lazy-map-placeholder a {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--gold-500);
+  text-decoration: underline;
+}
+
+/* ---------- Home: service links + find us ---------- */
+.home-service-links {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.home-service-link-card a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 168, 78, 0.5);
+  text-underline-offset: 0.2em;
+}
+
+.home-service-link-card a:hover {
+  color: var(--gold-500);
+}
+
+.home-find-us {
+  display: grid;
+  gap: 1.2rem;
+}
+
+@media (min-width: 720px) {
+  .home-find-us {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+/* ---------- Services page quick links ---------- */
+.service-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.service-quick-links .pill {
+  color: var(--ink-900);
+}
+
+/* ---------- Service landing pages ---------- */
+.service-landing-hero {
+  padding-bottom: 1.5rem;
+}
+
+.service-landing-hero .section-inner {
+  gap: 1.25rem;
+}
+
+.service-landing-title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+.service-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: rgba(76, 85, 99, 0.9);
+}
+
+.service-breadcrumbs a {
+  color: var(--gold-500);
+  font-weight: 700;
+}
+
+.service-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.service-landing-body {
+  padding-top: 1rem;
+}
+
+.service-landing-copy,
+.service-faq-list {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 880px;
+}
+
+.service-landing-h2 {
+  font-size: 1.45rem;
+}
+
+.service-landing-h3 {
+  font-size: 1.15rem;
+}
+
+.service-landing-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  color: rgba(76, 85, 99, 0.95);
+  line-height: 1.65;
+}
+
+.service-price-groups {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: start;
+}
+
+.service-price-table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.service-price-table th,
+.service-price-table td {
+  padding: 0.55rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-price-table th {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(76, 85, 99, 0.85);
+}
+
+.service-price-table th:last-child,
+.service-price-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 1rem;
+  font-weight: 700;
+}
+
+.service-price-note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.in-salon-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid rgba(195, 159, 73, 0.55);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: #6b5320;
+  background: rgba(216, 182, 103, 0.12);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.in-salon-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: rgba(76, 85, 99, 0.95);
+}
+
+.service-hours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.service-hours dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(76, 85, 99, 0.9);
+}
+
+.service-hours dd {
+  margin: 0.2rem 0 0;
+  color: var(--ink-900);
+}
+
+.service-related-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.service-related-links a {
+  display: inline-flex;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 168, 78, 0.28);
+  background: rgba(255, 255, 255, 0.92);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink-900);
+}
+
+.service-related-links a:hover {
+  color: var(--gold-500);
+  border-color: rgba(217, 168, 78, 0.55);
 }

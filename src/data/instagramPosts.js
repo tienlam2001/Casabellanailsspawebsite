@@ -1,10 +1,10 @@
-import nail1 from '../assets/nails/Nail1.png';
-import nail2 from '../assets/nails/Nail2.png';
-import nail3 from '../assets/nails/Nail3.png';
-import nail4 from '../assets/nails/Nail4.png';
-import nail5 from '../assets/nails/Nail5.png';
-import interior1 from '../assets/interior/Interior1.png';
-import interior2 from '../assets/interior/Interior2.png';
+import nail1 from '../assets/nails/Nail1.webp';
+import nail2 from '../assets/nails/Nail2.webp';
+import nail3 from '../assets/nails/Nail3.webp';
+import nail4 from '../assets/nails/Nail4.webp';
+import nail5 from '../assets/nails/Nail5.webp';
+import interior1 from '../assets/interior/Interior1.webp';
+import interior2 from '../assets/interior/Interior2.webp';
 
 const instagramPosts = [
   {

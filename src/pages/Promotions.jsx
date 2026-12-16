@@ -4,7 +4,7 @@ import Button from '../components/Button';
 import FormField from '../components/FormField';
 import ROUTES from '../constants/routes';
 import { getFromStorage, saveToStorage } from '../utils/storage';
-import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { setPageSeo } from '../utils/seo';
 import {
   createPromotion,
   deletePromotion,
@@ -17,7 +17,7 @@ import {
 } from '../utils/adminApi';
 
 const ADMIN_SESSION_KEY = 'adminSession';
-const DEFAULT_BUSINESS = 'Casabella Nail & Spa - Oviedo';
+const DEFAULT_BUSINESS = 'Casabella Nails & Spa - Oviedo';
 
 const toLocalDateValue = (date) => {
   const year = date.getFullYear();
@@ -67,7 +67,7 @@ const PromotionCard = ({ promotion, today, isAdmin, onEdit, onDelete, busy }) =>
     <article className="promotion-card">
       <div className="promotion-card-media">
         {promotion.imageUrl ? (
-          <img src={promotion.imageUrl} alt={`${promotion.title} promotion`} />
+          <img src={promotion.imageUrl} alt={`${promotion.title} promotion`} loading="lazy" decoding="async" />
         ) : (
           <div className="promotion-card-placeholder" aria-hidden="true">C</div>
         )}
@@ -114,12 +114,11 @@ const Promotions = () => {
     setPageSeo({
       title: 'Nail Salon Promotions in Oviedo, FL',
       description:
-        'View current Casabella Nail & Spa promotions in Oviedo, FL, including nail salon specials, seasonal offers, manicure deals, pedicure deals, and spa savings.',
+        'View current Casabella Nails & Spa promotions in Oviedo, FL, including nail salon specials, seasonal offers, manicure deals, pedicure deals, and spa savings.',
       path: ROUTES.promotions,
       keywords:
         'nail salon promotions Oviedo, nail salon specials Oviedo FL, manicure deals Oviedo, pedicure specials Oviedo, seasonal nail salon offers Oviedo',
     });
-    setLocalBusinessJsonLd();
   }, []);
 
   useEffect(() => {
@@ -276,8 +275,9 @@ const Promotions = () => {
     <div className="promotions-page">
       <Section
         eyebrow="Casabella Specials"
+        titleAs="h1"
         title="Promotions"
-        description="Current offers, seasonal specials, and limited-time ways to enjoy more at Casabella Nail & Spa."
+        description="Current offers, seasonal specials, and limited-time ways to enjoy more at Casabella Nails & Spa."
         className="promotions-intro"
       >
         <div className="promotion-manager-bar">

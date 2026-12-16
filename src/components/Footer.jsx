@@ -4,6 +4,8 @@ import Button from './Button';
 import ROUTES from '../constants/routes';
 import useHours, { weekdayGroups } from '../hooks/useHours';
 import useBookingUrl from '../hooks/useBookingUrl';
+import servicePages from '../data/servicePages';
+import { business } from '../utils/seo';
 
 const Footer = () => {
   const bookingUrl = useBookingUrl();
@@ -15,7 +17,7 @@ const Footer = () => {
     <div className="container">
       <div className="footer-grid">
         <div className="space-y-3">
-          <p className="brand-title">Casabella Nail & Spa</p>
+          <p className="brand-title">Casabella Nails &amp; Spa</p>
           <p className="muted">
             Clean, luxurious nail care and spa rituals crafted for Oviedo, Florida.
           </p>
@@ -29,7 +31,7 @@ const Footer = () => {
           </h3>
           <p className="muted">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=2871%20Clayton%20Crossing%20Way%20%231033%2C%20Oviedo%2C%20FL%2032765"
+              href={business.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -52,6 +54,18 @@ const Footer = () => {
             Sun: {hours.sunday}
             {hours.note ? <><br />{hours.note}</> : null}
           </p>
+        </div>
+        <div>
+          <h3 className="eyebrow" style={{ marginBottom: '0.5rem' }}>
+            Nail Services in Oviedo
+          </h3>
+          <div className="footer-links muted">
+            {servicePages.map((page) => (
+              <Link key={page.path} to={page.path}>
+                {page.navLabel}
+              </Link>
+            ))}
+          </div>
         </div>
         <div>
           <h3 className="eyebrow" style={{ marginBottom: '0.5rem' }}>
@@ -83,7 +97,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Casabella Nail & Spa. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Casabella Nails &amp; Spa. All rights reserved.</p>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <span className="pill">Instagram</span>
           <span className="pill">Facebook</span>

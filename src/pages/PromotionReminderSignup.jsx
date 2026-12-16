@@ -4,7 +4,7 @@ import Card from '../components/Card';
 import FormField from '../components/FormField';
 import Button from '../components/Button';
 import ROUTES from '../constants/routes';
-import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { setPageSeo } from '../utils/seo';
 import { validatePromotionReminderSignup } from '../utils/validators';
 import { createPromotionReminderSignup } from '../utils/adminApi';
 import useBookingUrl from '../hooks/useBookingUrl';
@@ -29,12 +29,11 @@ const PromotionReminderSignup = () => {
     setPageSeo({
       title: 'Sign Up for Promotion Reminders',
       description:
-        'Sign up for Casabella Nail & Spa promotion reminders and receive updates about seasonal offers and nail salon specials in Oviedo, Florida.',
+        'Sign up for Casabella Nails & Spa promotion reminders and receive updates about seasonal offers and nail salon specials in Oviedo, Florida.',
       path: ROUTES.promotionReminders,
       keywords:
         'nail salon promotion reminders Oviedo, Casabella Nail Spa specials, Oviedo nail salon offers, manicure deals text signup, pedicure promotion reminders',
     });
-    setLocalBusinessJsonLd();
   }, []);
 
   const onChange = (event) => {
@@ -66,6 +65,7 @@ const PromotionReminderSignup = () => {
   return (
     <Section
       eyebrow="Promotion Reminders"
+      titleAs="h1"
       title="Get Casabella Offers by Text"
       description="Opt in to receive promotional text messages about salon specials, seasonal offers, and appointment opportunities."
     >
@@ -80,7 +80,7 @@ const PromotionReminderSignup = () => {
                 Thank you for signing up.
               </h3>
               <p className="muted">
-                You have opted in to receive Casabella Nail & Spa promotional text messages. Welcome!
+                You have opted in to receive Casabella Nails & Spa promotional text messages. Welcome!
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <Button to={bookingUrl}>Book an appointment</Button>
@@ -144,7 +144,7 @@ const PromotionReminderSignup = () => {
                   aria-describedby="sms-consent-details sms-consent-error"
                 />
                 <label htmlFor="smsConsent">
-                  <strong>Yes, I agree to receive recurring promotional text messages</strong> from Casabella Nail &amp; Spa at the mobile number provided, including salon specials, seasonal offers, and appointment opportunities. Consent is not a condition of purchase.
+                  <strong>Yes, I agree to receive recurring promotional text messages</strong> from Casabella Nails &amp; Spa at the mobile number provided, including salon specials, seasonal offers, and appointment opportunities. Consent is not a condition of purchase.
                 </label>
               </div>
               {errors.smsConsent ? <p id="sms-consent-error" className="field-error" style={{ margin: '-0.7rem 0 0' }}>{errors.smsConsent}</p> : null}

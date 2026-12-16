@@ -5,7 +5,8 @@ import FormField from '../components/FormField';
 import Button from '../components/Button';
 import ROUTES from '../constants/routes';
 import { validateContact } from '../utils/validators';
-import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { setPageSeo } from '../utils/seo';
+import LazyMap from '../components/LazyMap';
 import { createContactMessage } from '../utils/adminApi';
 import useHours, { weekdayGroups } from '../hooks/useHours';
 import useBookingUrl from '../hooks/useBookingUrl';
@@ -23,12 +24,11 @@ const Contact = () => {
     setPageSeo({
       title: 'Contact Oviedo Nail Salon Near Orlando',
       description:
-        'Contact Casabella Nail & Spa at 2871 Clayton Crossing Way #1033, Oviedo, FL 32765, near Orlando, for manicure, pedicure, nail art, waxing, and spa appointments.',
+        'Contact Casabella Nails & Spa at 2871 Clayton Crossing Way #1033, Oviedo, FL 32765, near Orlando, for manicure, pedicure, nail art, waxing, and spa appointments.',
       path: ROUTES.contact,
       keywords:
         'contact nail salon Oviedo, Casabella Nail Spa phone, Oviedo nail salon address, nail salon Clayton Crossing Oviedo, nail salon near Orlando contact',
     });
-    setLocalBusinessJsonLd();
   }, []);
 
   const hours = useHours();
@@ -66,7 +66,8 @@ const Contact = () => {
     <div>
       <Section
         eyebrow="Contact"
-        title="Contact Casabella Nail & Spa in Oviedo, FL"
+        titleAs="h1"
+        title="Contact Casabella Nails & Spa in Oviedo, FL"
         description="Call, email, or send a note to our nail salon at 2871 Clayton Crossing Way #1033, Oviedo, FL 32765. The Casabella team responds during business hours."
       >
         <div className="grid-2" style={{ gap: '1.5rem' }}>
@@ -150,7 +151,7 @@ const Contact = () => {
                 Visit
               </p>
               <p className="muted" style={{ marginTop: 0 }}>
-                Casabella Nail & Spa <br />
+                Casabella Nails &amp; Spa <br />
                 2871 Clayton Crossing Way #1033 <br />
                 Oviedo, FL 32765 <br />
                 (321) 444-6297 <br />
@@ -185,19 +186,7 @@ const Contact = () => {
               </div>
             </Card>
             <Card style={{ padding: '0.75rem' }}>
-              <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', borderRadius: '18px' }}>
-                <iframe
-                  title="Casabella Nail & Spa map"
-                  src="https://www.google.com/maps?q=2871+Clayton+Crossing+Way+%231033,+Oviedo,+FL+32765&output=embed"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="map-embed"
-                />
-              </div>
+              <LazyMap />
             </Card>
           </div>
         </div>

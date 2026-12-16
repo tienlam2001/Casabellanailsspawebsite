@@ -8,18 +8,21 @@ import Button from '../components/Button';
 import Card from '../components/Card';
 import InstagramFeed, { INSTAGRAM_PROFILE_URL } from '../components/InstagramFeed';
 import ROUTES from '../constants/routes';
-import { setFaqJsonLd, setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { business, setFaqJsonLd, setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import servicePages from '../data/servicePages';
+import LazyMap from '../components/LazyMap';
+import useHours, { weekdayGroups } from '../hooks/useHours';
 import { getPromotions } from '../utils/adminApi';
 import useServices from '../hooks/useServices';
 import MobileHomePanels from '../components/MobileHomePanels';
 import useBookingUrl from '../hooks/useBookingUrl';
 import { getBookingUrl } from '../utils/bookingParams';
-import logo from '../assets/casalogo.png';
-import nail1 from '../assets/nails/Nail1.png';
-import nail2 from '../assets/nails/Nail2.png';
-import nail3 from '../assets/nails/Nail3.png';
-import nail4 from '../assets/interior/Interior1.png';
-import rewardsPreview from '../assets/rewards-preview.png';
+import logo from '../assets/casalogo.webp';
+import nail1 from '../assets/nails/Nail1.webp';
+import nail2 from '../assets/nails/Nail2.webp';
+import nail3 from '../assets/nails/Nail3.webp';
+import nail4 from '../assets/interior/Interior1.webp';
+import rewardsPreview from '../assets/rewards-preview.webp';
 
 
 const whyUs = [
@@ -37,9 +40,12 @@ const whyUs = [
   },
   {
     title: 'Premium Products',
-    description: 'We source gentle, long-wear formulas that respect nail health and skin.',
+    description: 'We choose gentle formulas that respect nail health and skin.',
   },
 ];
+
+// Featured on the home page when present (and bookable online) in the NailPOS menu.
+const FEATURED_SERVICE_NAMES = ['Gel Manicure', 'Deluxe Pedicure', 'Acrylic Full Set', 'Gel-X'];
 
 const galleryPreview = [
   { src: nail1, alt: 'Neutral gel manicure' },
@@ -61,7 +67,7 @@ const rewardTiers = [
   { points: '25,000', reward: '$175' },
 ];
 
-const directionsUrl = 'https://www.google.com/maps/search/?api=1&query=2871%20Clayton%20Crossing%20Way%20%231033%2C%20Oviedo%2C%20FL%2032765';
+const directionsUrl = business.mapUrl;
 
 const toLocalDateValue = (date) => {
   const year = date.getFullYear();
@@ -83,14 +89,14 @@ const formatPromotionDate = (value) => {
 
 const localFaqs = [
   {
-    question: 'Where is Casabella Nail & Spa located in Oviedo, FL?',
+    question: 'Where is Casabella Nails & Spa located in Oviedo, FL?',
     answer:
-      'Casabella Nail & Spa is located at 2871 Clayton Crossing Way #1033, Oviedo, FL 32765.',
+      'Casabella Nails & Spa is located at 2871 Clayton Crossing Way #1033, Oviedo, FL 32765.',
   },
   {
     question: 'What nail services are available in Oviedo?',
     answer:
-      'Casabella Nail & Spa offers manicures, spa pedicures, acrylic nails, dip powder, builder gel, Gel-X extensions, nail art, kids nail services, and waxing in Oviedo, Florida.',
+      'Casabella Nails & Spa offers manicures, spa pedicures, acrylic nails, dip powder, builder gel, Gel-X extensions, nail art, kids nail services, and waxing in Oviedo, Florida.',
   },
   {
     question: 'Do you serve nearby areas outside Oviedo?',
@@ -98,25 +104,26 @@ const localFaqs = [
       'Yes. Guests visit from Oviedo, Winter Springs, Chuluota, Geneva, Orlando, Winter Park, Casselberry, and surrounding Seminole County communities.',
   },
   {
-    question: 'How far is Casabella Nail & Spa from Orlando?',
+    question: 'How far is Casabella Nails & Spa from Orlando?',
     answer:
-      'Casabella Nail & Spa is in Oviedo, FL, about a 20-25 minute drive from downtown Orlando, making it an easy, less crowded option for Orlando-area nail and spa appointments.',
+      'Casabella Nails & Spa is in Oviedo, FL, about a 20-25 minute drive from downtown Orlando, making it an easy, less crowded option for Orlando-area nail and spa appointments.',
   },
 ];
 
 const Home = () => {
   const services = useServices();
   const bookingUrl = useBookingUrl();
+  const hours = useHours();
   const [promotions, setPromotions] = useState([]);
   const [promotionsLoaded, setPromotionsLoaded] = useState(false);
   const [showBookingPromo, setShowBookingPromo] = useState(false);
   const [bookingGateBusy, setBookingGateBusy] = useState(false);
 
   useEffect(() => {
+    // No `title`: the homepage uses business.title exactly
+    // ("Casabella Nails & Spa | Nail Salon in Oviedo, FL").
     setPageSeo({
-      title: 'Nail Salon in Oviedo, FL Near Orlando',
-      description:
-        'Casabella Nail & Spa is an Oviedo, FL nail salon near Orlando for manicures, pedicures, acrylic nails, dip powder, builder gel, Gel-X, nail art, waxing, and spa treatments.',
+      description: business.description,
       path: '/',
       keywords:
         'nail salon Oviedo FL, best nail salon Oviedo, manicure Oviedo, pedicure Oviedo, acrylic nails Oviedo, dip powder Oviedo, Gel-X Oviedo, nail salon near Orlando',
@@ -190,7 +197,16 @@ const Home = () => {
     };
   }, []);
 
-  const featuredServices = services.slice(0, 4);
+  const featuredServices = useMemo(() => {
+    const bookable = services.filter((service) => !service.inSalonOnly);
+    const picks = FEATURED_SERVICE_NAMES
+      .map((name) => bookable.find((service) => service.name === name))
+      .filter(Boolean);
+    bookable.forEach((service) => {
+      if (picks.length < 4 && !picks.includes(service)) picks.push(service);
+    });
+    return picks.slice(0, 4);
+  }, [services]);
   const latestPosts = posts.slice(0, 3);
   const activePromotion = useMemo(() => {
     const today = toLocalDateValue(new Date());
@@ -256,11 +272,21 @@ const Home = () => {
 
   return (
     <div className="home-page">
-      <section className="mobile-app-home" aria-label="Casabella Nails and Spa mobile home">
+      <section className="mobile-app-home" aria-label="Casabella Nails & Spa mobile home">
         <MobileHomePanels services={services}>
         <div className="mobile-app-card">
-          <img className="mobile-app-logo" src={logo} alt="Casabella Nails and Spa" />
-          <h1>Casabella Nails &amp; Spa</h1>
+          <img
+            className="mobile-app-logo"
+            src={logo}
+            alt="Casabella Nails & Spa"
+            width="240"
+            height="240"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <p className="mobile-app-title">Casabella Nails &amp; Spa</p>
+          <p className="mobile-app-tagline">Nail Salon in Oviedo, FL</p>
           <p className="mobile-app-welcome">
             Welcome. Book your relaxing nail and spa visit in Oviedo.
           </p>
@@ -300,6 +326,7 @@ const Home = () => {
             {activePromotion.imageUrl ? (
               <img
                 className="mobile-booking-promo-image"
+                decoding="async"
                 src={activePromotion.imageUrl}
                 alt={`${activePromotion.title} promotion`}
               />
@@ -327,9 +354,9 @@ const Home = () => {
             <span className="pill hero-kicker">
               Oviedo, Florida
             </span>
-            <h1 className="hero-title">Nail salon in Oviedo, FL, near Orlando, for polished manicures, pedicures, and spa care.</h1>
+            <h1 className="hero-title">Nail Salon in Oviedo, FL for Manicures, Pedicures &amp; Spa Care</h1>
             <p className="hero-text">
-              Casabella Nail & Spa is a modern, immaculate studio near Clayton Crossing, just a short drive from Orlando, delivering tailored manicures, spa pedicures, acrylic nails, dip powder, Gel-X, builder gel, nail art, waxing, and calming massage.
+              Casabella Nails &amp; Spa is a modern, immaculate studio in the Clayton Crossing shopping center, just a short drive from Orlando, delivering tailored manicures, spa pedicures, acrylic nails, dip powder, Gel-X, builder gel, nail art, waxing, and calming massage.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <Button to={bookingUrl} variant="primary">
@@ -350,12 +377,16 @@ const Home = () => {
               <img
                 src={logo}
                 alt="Calm spa interior"
+                width="240"
+                height="240"
+                loading="eager"
+                fetchPriority="high"
               />
               <div className="image-overlay" />
               <div className="image-info">
                 <div>
                   <p className="eyebrow" style={{ marginBottom: 0, color: '#fff' }}>
-                    Casabella Nail & Spa
+                    Casabella Nails &amp; Spa
                   </p>
                   <p style={{ margin: 0, fontSize: '0.85rem', opacity: 0.8 }}>Oviedo, Florida</p>
                 </div>
@@ -406,6 +437,10 @@ const Home = () => {
               <img
                 src={rewardsPreview}
                 alt="Mobile rewards page showing point tiers, account benefits, and referral tools"
+                width="415"
+                height="900"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p className="rewards-image-caption">Your points, perks, and referrals in one easy view.</p>
@@ -463,7 +498,7 @@ const Home = () => {
       <Section
         eyebrow="Local Nail Salon"
         title="Serving Oviedo, Orlando, and nearby Seminole County communities"
-        description="Visit Casabella Nail & Spa at 2871 Clayton Crossing Way #1033 in Oviedo, FL 32765, about a 20-25 minute drive from downtown Orlando. Guests come to us from Oviedo, Orlando, Winter Springs, Chuluota, Geneva, Winter Park, Casselberry, and nearby neighborhoods for clean nail care and relaxing spa services."
+        description="Visit Casabella Nails & Spa at 2871 Clayton Crossing Way #1033 in Oviedo, FL 32765, about a 20-25 minute drive from downtown Orlando. Guests come to us from Oviedo, Orlando, Winter Springs, Chuluota, Geneva, Winter Park, Casselberry, and nearby neighborhoods for clean nail care and relaxing spa services."
       >
         <div className="grid-3">
           <Card className="reveal">
@@ -471,7 +506,7 @@ const Home = () => {
               Manicures and nail enhancements
             </h2>
             <p className="section-description" style={{ marginTop: '0.5rem' }}>
-              Classic and deluxe manicures, acrylic full sets, acrylic fills, dip powder, builder gel, Gel-X extensions, French tips, chrome, cat eye finishes, and custom nail art for Oviedo and Orlando-area guests.
+              Classic and gel manicures, acrylic full sets, acrylic fills, dip powder, builder gel, Gel-X extensions, French tips, chrome, cat eye finishes, and custom nail art for Oviedo and Orlando-area guests.
             </p>
           </Card>
           <Card className="reveal reveal-delay-1">
@@ -479,7 +514,7 @@ const Home = () => {
               Spa pedicures in Oviedo
             </h2>
             <p className="section-description" style={{ marginTop: '0.5rem' }}>
-              Refresh, premium, deluxe glow, organic fresh, collagen smooth, volcano spa, espresso, and golden pedicures with gel polish and massage add-ons.
+              Classic, Deluxe, Organic, Collagen, and Golden pedicures, plus Premium and Hurricane pedicures in the salon, with gel polish and massage add-ons.
             </p>
           </Card>
           <Card className="reveal reveal-delay-2">
@@ -495,9 +530,29 @@ const Home = () => {
               Convenient for Orlando guests
             </h2>
             <p className="section-description" style={{ marginTop: '0.5rem' }}>
-              Skip the downtown Orlando crowds—Casabella Nail & Spa offers the same premium manicures, pedicures, and spa care in a calmer, easy-to-reach Oviedo studio.
+              Skip the downtown Orlando crowds—Casabella Nails &amp; Spa offers the same premium manicures, pedicures, and spa care in a calmer, easy-to-reach Oviedo studio.
             </p>
           </Card>
+        </div>
+      </Section>
+
+      <Section
+        id="oviedo-nail-services"
+        eyebrow="Our Services"
+        title="Nail services in Oviedo"
+        description="Learn what each service includes, compare starting prices and find answers to common questions before you book."
+      >
+        <div className="home-service-links">
+          {servicePages.map((item) => (
+            <Card key={item.path} className="reveal home-service-link-card">
+              <h3 className="section-title" style={{ fontSize: '1.2rem', margin: 0 }}>
+                <Link to={item.path}>{item.linkText}</Link>
+              </h3>
+              <p className="section-description" style={{ marginTop: '0.5rem' }}>
+                {item.cardText}
+              </p>
+            </Card>
+          ))}
         </div>
       </Section>
 
@@ -524,9 +579,11 @@ const Home = () => {
                   <p style={{ margin: '0.2rem 0 0' }}>{service.duration}</p>
                 </div>
               </div>
-              <p className="section-description" style={{ marginTop: '0.75rem' }}>
-                {service.shortDescription}
-              </p>
+              {service.shortDescription ? (
+                <p className="section-description" style={{ marginTop: '0.75rem' }}>
+                  {service.shortDescription}
+                </p>
+              ) : null}
             </Card>
           ))}
         </div>
@@ -574,7 +631,7 @@ const Home = () => {
           {galleryPreview.map((image) => (
             <Link to={ROUTES.gallery} key={image.src} className="reveal">
               <Card className="image-card" style={{ minHeight: '160px' }}>
-                <img src={image.src} alt={image.alt} />
+                <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
               </Card>
             </Link>
           ))}
@@ -639,6 +696,47 @@ const Home = () => {
           <Button to={ROUTES.blog} variant="secondary">
             View All Posts
           </Button>
+        </div>
+      </Section>
+
+      <Section id="find-us" eyebrow="Location" title="Find us in Oviedo">
+        <div className="home-find-us">
+          <Card className="reveal">
+            <p className="eyebrow" style={{ marginBottom: '0.35rem' }}>
+              Address
+            </p>
+            <p className="muted" style={{ marginTop: 0 }}>
+              Casabella Nails &amp; Spa <br />
+              2871 Clayton Crossing Way #1033 <br />
+              Oviedo, FL 32765 <br />
+              In the Clayton Crossing shopping center near SR 426 and SR 417
+            </p>
+            <p className="muted">
+              <a href="tel:+13214446297">(321) 444-6297</a>
+            </p>
+            <p className="eyebrow" style={{ marginBottom: '0.35rem' }}>
+              Hours
+            </p>
+            <p className="muted" style={{ marginTop: 0 }}>
+              {weekdayGroups(hours).map((group) => (
+                <span key={group.label}>
+                  {group.label}: {group.value} <br />
+                </span>
+              ))}
+              Sat: {hours.saturday} <br />
+              Sun: {hours.sunday}
+              {hours.note ? <><br />{hours.note}</> : null}
+            </p>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <Button to={bookingUrl}>Book Now</Button>
+              <Button to={ROUTES.contact} variant="secondary">
+                Contact and directions
+              </Button>
+            </div>
+          </Card>
+          <Card className="reveal" style={{ padding: '0.75rem' }}>
+            <LazyMap />
+          </Card>
         </div>
       </Section>
 

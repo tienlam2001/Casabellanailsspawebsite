@@ -4,8 +4,8 @@ import Modal from './Modal';
 import Button from './Button';
 import { getFromStorage, saveToStorage } from '../utils/storage';
 import ROUTES from '../constants/routes';
-import logo from '../assets/casalogo.png';
-import offerImage from '../assets/nails/783990E5-9AE8-4718-A1C7-E200A4B6DE1A_4_5005_c.jpeg';
+import logo from '../assets/casalogo.webp';
+import offerImage from '../assets/nails/783990E5-9AE8-4718-A1C7-E200A4B6DE1A_4_5005_c.webp';
 import { getWelcomeOffer } from '../utils/adminApi';
 
 const DISMISS_KEY = 'welcomeOfferDismissed:september-2026';
@@ -125,10 +125,10 @@ const WelcomeOfferPopup = () => {
     <Modal open={open} onClose={closePopup} className="welcome-offer-modal">
       <div className="welcome-offer">
         <div className="welcome-offer-media">
-          <img src={activeImage} alt={activeSlide.title || 'Casabella offer'} />
+          <img src={activeImage} alt={activeSlide.title || 'Casabella offer'} decoding="async" />
         </div>
         <div className="welcome-offer-body">
-          <img className="welcome-offer-logo" src={logo} alt="Casabella Nail and Spa logo" />
+          <img className="welcome-offer-logo" src={logo} alt="Casabella Nails & Spa logo" width="240" height="240" decoding="async" />
           <div className="welcome-offer-badge">{activeSlide.badge}</div>
           <p className="eyebrow welcome-offer-kicker">{activeSlide.kicker}</p>
           <h2 className="welcome-offer-title">{activeSlide.title}</h2>

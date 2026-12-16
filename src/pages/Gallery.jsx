@@ -4,7 +4,7 @@ import Card from '../components/Card';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
 import ROUTES from '../constants/routes';
-import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { setPageSeo } from '../utils/seo';
 import { getGalleryImages } from '../utils/adminApi';
 
 import { getDefaultGallery } from '../utils/defaultGallery';
@@ -16,12 +16,11 @@ const Gallery = () => {
     setPageSeo({
       title: 'Nail Gallery in Oviedo, FL Near Orlando',
       description:
-        'View Casabella Nail & Spa photos featuring Oviedo and Orlando-area manicures, nail art, acrylic nails, dip powder, Gel-X, spa pedicures, and salon details.',
+        'View Casabella Nails & Spa photos featuring Oviedo and Orlando-area manicures, nail art, acrylic nails, dip powder, Gel-X, spa pedicures, and salon details.',
       path: ROUTES.gallery,
       keywords:
         'nail gallery Oviedo, nail art Oviedo FL, acrylic nail photos Oviedo, Gel-X nail designs Oviedo, manicure ideas Oviedo, pedicure photos Oviedo',
     });
-    setLocalBusinessJsonLd();
   }, []);
 
   const [filter, setFilter] = useState('All');
@@ -73,6 +72,7 @@ const Gallery = () => {
     <div>
       <Section
         eyebrow="Gallery"
+        titleAs="h1"
         title="Nail gallery from our Oviedo, FL salon"
         description="Browse recent manicures, acrylic nails, dip powder, Gel-X, spa pedicures, and before/after transformations from guests across Oviedo, Florida."
       >
@@ -259,6 +259,7 @@ const Gallery = () => {
                     src={image.src}
                     alt={image.alt}
                     loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.01)' }}
                   />
                   <div
@@ -333,7 +334,7 @@ const Gallery = () => {
                 {activeImage.category}
               </p>
               <h3 className="section-title" style={{ fontSize: '1.6rem', margin: 0 }}>
-                Casabella Nail & Spa
+                Casabella Nails & Spa
               </h3>
               <p className="muted">{activeImage.alt}</p>
               <p className="muted">

@@ -4,7 +4,7 @@ import Section from '../components/Section';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import ROUTES from '../constants/routes';
-import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { setPageSeo } from '../utils/seo';
 import useBlogPosts from '../hooks/useBlogPosts';
 import useBookingUrl from '../hooks/useBookingUrl';
 
@@ -16,12 +16,11 @@ const BlogList = () => {
     setPageSeo({
       title: 'Oviedo & Orlando Nail Care Blog',
       description:
-        'Read Casabella Nail & Spa tips for nail care, manicures, pedicures, spa rituals, hygiene, and local salon updates for Oviedo and the greater Orlando area.',
+        'Read Casabella Nails & Spa tips for nail care, manicures, pedicures, spa rituals, hygiene, and local salon updates for Oviedo and the greater Orlando area.',
       path: ROUTES.blog,
       keywords:
         'Oviedo nail care blog, manicure tips Oviedo, pedicure tips Oviedo, nail salon hygiene Oviedo, Orlando nail care tips, Casabella Nail Spa blog',
     });
-    setLocalBusinessJsonLd();
   }, []);
 
   const posts = useMemo(
@@ -36,6 +35,7 @@ const BlogList = () => {
     <div>
       <Section
         eyebrow="Journal"
+        titleAs="h1"
         title="Oviedo nail care and spa guidance"
         description="Tips from our Oviedo, FL nail salon designed to keep your manicure immaculate and your spa days restorative."
       >
@@ -76,7 +76,7 @@ const BlogList = () => {
                 Visit us
               </p>
               <p className="muted" style={{ marginTop: 0 }}>
-                Casabella Nail & Spa <br />
+                Casabella Nails & Spa <br />
                 Oviedo, Florida <br />
                 <a href="tel:+13214446297">(321) 444-6297</a>
               </p>

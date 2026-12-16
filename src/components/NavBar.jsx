@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import Button from './Button';
 import ROUTES from '../constants/routes';
 import useBookingUrl from '../hooks/useBookingUrl';
+import servicePages from '../data/servicePages';
 
 const BOOKING_LINK_KEY = 'booking-external';
 
@@ -32,15 +33,31 @@ const NavBar = () => {
           <span className="brand-mark">C</span>
           <div className="brand-text">
             <p className="brand-title">Casabella</p>
-            <p className="brand-subtitle">Nail & Spa</p>
+            <p className="brand-subtitle">Nails &amp; Spa</p>
           </div>
         </Link>
         <nav className="nav-links">
-          {links.map((link) => (
-            <NavLink key={link.key} to={link.to} className={linkClasses} onClick={close}>
-              {link.label}
-            </NavLink>
-          ))}
+          {links.map((link) =>
+            link.key === ROUTES.services ? (
+              <div key={link.key} className="nav-dropdown">
+                <NavLink to={link.to} className={linkClasses} onClick={close}>
+                  {link.label}
+                </NavLink>
+                <div className="nav-dropdown-menu">
+                  <p className="nav-dropdown-heading">Nail Services in Oviedo</p>
+                  {servicePages.map((page) => (
+                    <NavLink key={page.path} to={page.path} className="nav-dropdown-link" onClick={close}>
+                      {page.navLabel}
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink key={link.key} to={link.to} className={linkClasses} onClick={close}>
+                {link.label}
+              </NavLink>
+            )
+          )}
           <Button to={bookingUrl} variant="primary">
             Book Now
           </Button>
@@ -60,6 +77,14 @@ const NavBar = () => {
             {link.label}
           </NavLink>
         ))}
+        <div className="nav-mobile-services" role="group" aria-label="Nail services in Oviedo">
+          <p className="nav-dropdown-heading">Nail Services in Oviedo</p>
+          {servicePages.map((page) => (
+            <NavLink key={page.path} to={page.path} className={linkClasses} onClick={close}>
+              {page.navLabel}
+            </NavLink>
+          ))}
+        </div>
         <Button to={bookingUrl} variant="primary">
           Book Now
         </Button>

@@ -2,6 +2,8 @@ import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Services from './pages/Services';
+import ServicePage from './pages/ServicePage';
+import servicePages from './data/servicePages';
 import Booking from './pages/Booking';
 import Gallery from './pages/Gallery';
 import Promotions from './pages/Promotions';
@@ -25,6 +27,9 @@ const App = () => (
     <Routes>
       <Route path={ROUTES.home} element={<Home />} />
       <Route path={ROUTES.services} element={<Services />} />
+      {servicePages.map((page) => (
+        <Route key={page.path} path={page.path} element={<ServicePage page={page} />} />
+      ))}
       <Route path={ROUTES.booking} element={<Booking />} />
       <Route path={ROUTES.gallery} element={<Gallery />} />
       <Route path={ROUTES.promotions} element={<Promotions />} />

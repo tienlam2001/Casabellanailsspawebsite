@@ -12,14 +12,14 @@ const NotFound = () => {
     setPageSeo({
       title: 'Page not found',
       description:
-        'The page you are looking for is unavailable. Return to Casabella Nail & Spa in Oviedo, Florida.',
+        'The page you are looking for is unavailable. Return to Casabella Nails & Spa in Oviedo, Florida.',
       robots: 'noindex, follow',
     });
   }, []);
 
   return (
     <div>
-      <Section title="Page not found" description="Let us guide you back to the Casabella Nail & Spa experience.">
+      <Section titleAs="h1" title="Page not found" description="Let us guide you back to the Casabella Nails & Spa experience.">
         <Card>
           <p className="muted">
             The page you tried to reach does not exist. Browse services or book an appointment in Oviedo, Florida.

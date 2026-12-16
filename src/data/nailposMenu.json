@@ -1,0 +1,708 @@
+{
+  "source": "https://firestore.googleapis.com/v1/projects/salonscheduler-5f516/databases/(default)/documents/artifacts/default-app-id/users/BpnhVIHQGrXkaLRrxZUbAC6PMea2/serviceCategories?pageSize=300",
+  "project": "salonscheduler-5f516",
+  "path": "artifacts/default-app-id/users/BpnhVIHQGrXkaLRrxZUbAC6PMea2/serviceCategories",
+  "fetchedAt": "2026-12-16T00:18:54.758Z",
+  "categories": [
+    {
+      "id": "6WqA7HcXt2QQNmX86paW",
+      "name": "Manicure",
+      "order": 0,
+      "services": [
+        {
+          "name": "Classic Manicure",
+          "price": 25,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Gel Manicure",
+          "price": 35,
+          "durationMinutes": 45,
+          "description": "",
+          "inSalonOnly": false
+        }
+      ]
+    },
+    {
+      "id": "xte92lE6BK3Ttg5cOc99",
+      "name": "Pedicure",
+      "order": 1,
+      "services": [
+        {
+          "name": "Classic Pedicure",
+          "price": 35,
+          "durationMinutes": 30,
+          "description": "Warm foot soak; nail trimming and shaping; cuticle care; light heel buffing; callus removal not included; lotion massage; hot towel; regular polish.",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Premium Pedicure",
+          "price": 38,
+          "durationMinutes": 45,
+          "description": "Classic Pedicure care; sugar scrub; callus removal; moisturizing lotion massage; hot towel; regular polish.",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Deluxe Pedicure",
+          "price": 45,
+          "durationMinutes": 45,
+          "description": "Nail and cuticle care; sugar scrub; callus removal; hydrating foot mask; moisturizing lotion massage; two hot towels; regular polish.",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Collagen Pedicure",
+          "price": 65,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Hurricane Pedicure",
+          "price": 65,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Golden Pedicure",
+          "price": 85,
+          "durationMinutes": 75,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Organic Pedicure",
+          "price": 55,
+          "durationMinutes": 50,
+          "description": "",
+          "inSalonOnly": false
+        }
+      ]
+    },
+    {
+      "id": "WXuzeLxRMuQys6ZOSUVH",
+      "name": "Mani + Pedi Combos",
+      "order": 2,
+      "services": [
+        {
+          "name": "Classic + Classic Mani",
+          "price": 55,
+          "durationMinutes": 60,
+          "description": "Save $5 on your manicure with any adult pedicure. Regular toe polish included.",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Classic + Gel Mani",
+          "price": 65,
+          "durationMinutes": 60,
+          "description": "Save $5 on your manicure with any adult pedicure. Regular toe polish included.",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Premium + Classic Mani",
+          "price": 58,
+          "durationMinutes": 60,
+          "description": "Save $5 on your manicure with any adult pedicure. Regular toe polish included.",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Premium + Gel Mani",
+          "price": 68,
+          "durationMinutes": 60,
+          "description": "Save $5 on your manicure with any adult pedicure. Regular toe polish included.",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Deluxe + Classic Mani",
+          "price": 65,
+          "durationMinutes": 60,
+          "description": "Save $5 on your manicure with any adult pedicure. Regular toe polish included.",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Deluxe + Gel Mani",
+          "price": 75,
+          "durationMinutes": 75,
+          "description": "Save $5 on your manicure with any adult pedicure. Regular toe polish included.",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Collagen + Classic Mani",
+          "price": 85,
+          "durationMinutes": 75,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Collagen + Gel Mani",
+          "price": 95,
+          "durationMinutes": 75,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Hurricane + Classic Mani",
+          "price": 85,
+          "durationMinutes": 75,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Hurricane + Gel Mani",
+          "price": 95,
+          "durationMinutes": 90,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Golden + Classic Mani",
+          "price": 105,
+          "durationMinutes": 90,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Golden + Gel Mani",
+          "price": 115,
+          "durationMinutes": 90,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Organic + Classic Mani",
+          "price": 75,
+          "durationMinutes": 75,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Organic + Gel Mani",
+          "price": 85,
+          "durationMinutes": 75,
+          "description": "",
+          "inSalonOnly": false
+        }
+      ]
+    },
+    {
+      "id": "0WAervKwl1yW5vNl4xIB",
+      "name": "Acrylic",
+      "order": 3,
+      "services": [
+        {
+          "name": "Acrylic Full Set",
+          "price": 42,
+          "durationMinutes": 45,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Acrylic Full Set w/ Gel",
+          "price": 55,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Acrylic Fill In",
+          "price": 37,
+          "durationMinutes": 45,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Acrylic Fill w/ Gel",
+          "price": 50,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Acrylic Ombre",
+          "price": 65,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Acrylic Gel Ombre (add)",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Acrylic Shape (add)",
+          "price": 5,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Remove Acrylic",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Acrylic Remove w/ Service",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Add Classic Manicure (w/ Acrylic)",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        }
+      ]
+    },
+    {
+      "id": "AWYmGVoQBCe0tAshDqjS",
+      "name": "Builder Gel",
+      "order": 4,
+      "services": [
+        {
+          "name": "Builder Gel Full Set",
+          "price": 58,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Builder Gel Fill In",
+          "price": 53,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Gel-X",
+          "price": 60,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Builder Gel Ombre (add)",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Builder Gel Design (add)",
+          "price": 5,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Remove Builder",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Builder Remove w/ Service",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Add Classic Manicure (w/ Builder)",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        }
+      ]
+    },
+    {
+      "id": "yP6o4PLWR5wtJ5mpcKyk",
+      "name": "Dipping",
+      "order": 5,
+      "services": [
+        {
+          "name": "Dip Color",
+          "price": 45,
+          "durationMinutes": 45,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Dip French",
+          "price": 52,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Dip Gel Ombre (add)",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Remove Dip",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Add Classic Manicure (w/ Dip)",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        }
+      ]
+    },
+    {
+      "id": "0FPwUFpNLIzhLvi2utw9",
+      "name": "Kids",
+      "order": 6,
+      "services": [
+        {
+          "name": "Kids Manicure",
+          "price": 17,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Kids Pedicure",
+          "price": 25,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Kids Polish Change - Hands",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Kids Polish Change - Feet",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Kids Gel Polish - Hands",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Kids Gel Manicure",
+          "price": 27,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Kids Gel Pedicure",
+          "price": 37,
+          "durationMinutes": 40,
+          "description": "",
+          "inSalonOnly": false
+        }
+      ]
+    },
+    {
+      "id": "nl34BKAXEw1WXWrW72OP",
+      "name": "Add-Ons (Hands)",
+      "order": 7,
+      "services": [
+        {
+          "name": "Nail Design",
+          "price": 7,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Chrome",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "French Tip",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Shape",
+          "price": 5,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Length",
+          "price": 5,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Custom Design",
+          "price": 20,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Buff Shine",
+          "price": 7,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Cat Eye - Hands",
+          "price": 15,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Cat Eye - Toes",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Airbrush Ombre",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        }
+      ]
+    },
+    {
+      "id": "gVH1EUyAEwma7EHSIgsv",
+      "name": "Polish Change",
+      "order": 8,
+      "services": [
+        {
+          "name": "Regular Polish - Toes",
+          "price": 17,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Gel Removal",
+          "price": 5,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Gel Polish - Toes",
+          "price": 25,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Regular Polish - Hands",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Gel Polish - Hands + Removal",
+          "price": 25,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Gel Polish - Toes + Removal",
+          "price": 30,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Gel Polish - Hands",
+          "price": 20,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        }
+      ]
+    },
+    {
+      "id": "0szsIxmuaKcgGsuYNJaK",
+      "name": "Pedicure Add-Ons",
+      "order": 9,
+      "services": [
+        {
+          "name": "Pedi Gel Polish",
+          "price": 18,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Paraffin",
+          "price": 12,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Hot Stone",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "5-Min Massage",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "10-Min Massage",
+          "price": 20,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "15-Min Massage",
+          "price": 30,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "20-Min Massage",
+          "price": 40,
+          "durationMinutes": 45,
+          "description": "",
+          "inSalonOnly": true
+        },
+        {
+          "name": "Callus Removal",
+          "price": 5,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": true
+        }
+      ]
+    },
+    {
+      "id": "UqhqCAjeEKXX36dmoqjm",
+      "name": "Waxing",
+      "order": 10,
+      "services": [
+        {
+          "name": "Eyebrows",
+          "price": 13,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Upper Lip",
+          "price": 10,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Chin",
+          "price": 13,
+          "durationMinutes": 10,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Sideburns",
+          "price": 20,
+          "durationMinutes": 20,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Full Face",
+          "price": 55,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        }
+      ]
+    },
+    {
+      "id": "lCvbAdNkb0ROJ6jKTK4r",
+      "name": "Waxing (Body)",
+      "order": 11,
+      "services": [
+        {
+          "name": "Half Arms",
+          "price": 30,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Full Arms",
+          "price": 50,
+          "durationMinutes": 60,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Half Legs",
+          "price": 40,
+          "durationMinutes": 45,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Full Legs",
+          "price": 80,
+          "durationMinutes": 75,
+          "description": "",
+          "inSalonOnly": false
+        },
+        {
+          "name": "Armpit",
+          "price": 30,
+          "durationMinutes": 30,
+          "description": "",
+          "inSalonOnly": false
+        }
+      ]
+    }
+  ]
+}

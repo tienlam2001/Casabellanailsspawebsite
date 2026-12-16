@@ -23,7 +23,7 @@ export default function MobileGallery() {
     <div className="mobile-gallery-grid">
       {visible.map((image, index) => <details key={image.id || image.src} className="mobile-gallery-photo">
         <summary aria-label={`View ${image.category || 'gallery'} photo ${index + 1}`}>
-          <img src={image.src} alt={image.alt || `${image.category || 'Salon'} inspiration`} loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />
+          <img src={image.src} alt={image.alt || `${image.category || 'Salon'} inspiration`} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />
           <span>{image.category || 'Salon'} · Tap to expand</span>
         </summary>
         <p className="mobile-gallery-caption">Tap photo to collapse</p>

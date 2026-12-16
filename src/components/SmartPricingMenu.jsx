@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { searchServices } from '../utils/serviceSearch';
 import useBookingUrl from '../hooks/useBookingUrl';
+import { IN_SALON_NOTE } from '../utils/nailposMenu';
 
 const suggestions = ['Manicure', 'Pedicure', 'Gel', 'Dip', 'Waxing'];
 
@@ -33,15 +34,16 @@ export default function SmartPricingMenu({ services }) {
         {hasQuery && !results.length ? <p>No matching services. Try “manicure” or “pedicure,” or <a href="tel:+13214446297">call us for help</a>.</p> : null}
         {results.map((service) => (
           <details key={`${service.category}:${service.name}`} className="smart-pricing-choice">
-            <summary><span><small>{service.category}</small><strong>{service.name}</strong></span><span className="smart-pricing-price">From ${service.priceFrom}<small>View details</small></span></summary>
+            <summary><span><small>{service.category}</small><strong>{service.name}{service.inSalonOnly ? <span className="in-salon-badge">In-salon</span> : null}</strong></span><span className="smart-pricing-price">From ${service.priceFrom}<small>View details</small></span></summary>
             <div className="smart-pricing-details">
-              <p>{service.shortDescription}</p>
+              {service.shortDescription ? <p>{service.shortDescription}</p> : null}
               <p>{service.duration}</p>
               <a href={bookingUrl} className="btn btn-secondary">Book Online</a>
             </div>
           </details>
         ))}
       </div>
+      {results.some((service) => service.inSalonOnly) ? <p className="in-salon-note">{IN_SALON_NOTE}</p> : null}
       <p className="smart-pricing-note">Starting prices shown. Final pricing depends on your service and add-ons.</p>
     </section>
   );

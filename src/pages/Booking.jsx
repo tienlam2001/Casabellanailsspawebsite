@@ -4,9 +4,9 @@ import Card from '../components/Card';
 import FormField from '../components/FormField';
 import Button from '../components/Button';
 import ROUTES from '../constants/routes';
-import services from '../data/services.json';
+import useNailposMenu from '../hooks/useNailposMenu';
 import { validateBooking } from '../utils/validators';
-import { setLocalBusinessJsonLd, setPageSeo } from '../utils/seo';
+import { setPageSeo } from '../utils/seo';
 import { createBookingRequest } from '../utils/adminApi';
 import useHours, { weekdayGroups } from '../hooks/useHours';
 
@@ -25,18 +25,15 @@ const Booking = () => {
     setPageSeo({
       title: 'Book Nail Appointment in Oviedo, FL Near Orlando',
       description:
-        'Book a manicure, pedicure, acrylic, dip powder, Gel-X, waxing, or spa service at Casabella Nail & Spa in Oviedo, FL, near Orlando. Request your preferred appointment time.',
+        'Book a manicure, pedicure, acrylic, dip powder, Gel-X, waxing, or spa service at Casabella Nails & Spa in Oviedo, FL, near Orlando. Request your preferred appointment time.',
       path: ROUTES.booking,
       keywords:
         'book nail appointment Oviedo, nail salon appointment Oviedo FL, pedicure appointment Oviedo, manicure booking Oviedo, Casabella Nail Spa booking',
     });
-    setLocalBusinessJsonLd();
   }, []);
 
-  const categories = useMemo(
-    () => Array.from(new Set(services.map((service) => service.category))),
-    []
-  );
+  const menu = useNailposMenu();
+  const categories = useMemo(() => menu.map((category) => category.name), [menu]);
   const hours = useHours();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
@@ -77,6 +74,7 @@ const Booking = () => {
     <div>
       <Section
         eyebrow="Booking"
+        titleAs="h1"
         title="Book a nail appointment in Oviedo, FL"
         description="Tell us when you would like to visit our Oviedo nail salon and which service you prefer. We confirm quickly with a clean, prepared station."
       >
@@ -227,7 +225,7 @@ const Booking = () => {
                 ) : null}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
                   <p className="muted" style={{ margin: 0 }}>
-                    You will receive a confirmation for Casabella Nail & Spa in Oviedo, Florida.
+                    You will receive a confirmation for Casabella Nails & Spa in Oviedo, Florida.
                   </p>
                   <Button type="submit" disabled={submitting}>
                     {submitting ? 'Sending...' : 'Send Request'}
@@ -247,7 +245,7 @@ const Booking = () => {
               </h3>
               <ul style={{ marginTop: '0.75rem', paddingLeft: '1rem', color: 'rgba(31,41,51,0.8)', lineHeight: 1.6 }}>
                 <li>Hospital-grade sanitation with freshly wrapped tools.</li>
-                <li>Premium long-wear finishes and meticulous prep.</li>
+                <li>Careful prep and a neat, even finish.</li>
                 <li>Tailored pressure and aromatherapy for spa services.</li>
                 <li>Parking available; arrive 5 minutes early to unwind.</li>
               </ul>
