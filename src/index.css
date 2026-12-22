@@ -2286,24 +2286,58 @@ img {
 
 @media (max-width: 640px) {
   .site-mascot {
-    right: 14px;
-    bottom: 14px;
+    right: calc(8px + env(safe-area-inset-right, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* On small screens the mascot itself is the Book Now link (no bubble). */
+  .site-mascot-link {
+    display: block;
+    pointer-events: auto;
+    border-radius: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-mascot-link:focus-visible {
+    outline: 3px solid var(--gold-500, #b8843a);
+    outline-offset: 2px;
   }
 
   .site-mascot-stage {
-    width: 80px;
-    height: 110px;
+    width: 58px;
+    height: 74px;
   }
 
   .site-mascot svg {
-    width: 78px;
-    height: 98px;
+    width: 56px;
+    height: 70px;
+  }
+
+  .site-mascot-shadow {
+    width: 42px;
+    height: 10px;
+  }
+
+  .site-mascot-sparkle {
+    font-size: 0.8rem;
+  }
+
+  .site-mascot-sparkle-2 {
+    top: 16px;
+    right: -6px;
+    font-size: 0.65rem;
   }
 
   .site-mascot-bubble {
     max-width: 200px;
     font-size: 0.85rem;
     padding: 0.75rem 0.95rem;
+  }
+
+  /* Reserve a right gutter so content never sits under the fixed mascot. */
+  .layout:not(.layout-home) main .container,
+  .layout:not(.layout-home) .footer .container {
+    padding-right: 74px;
   }
 }
 

@@ -11,11 +11,18 @@ const canAnimate = () => (
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 );
 
+const SMALL_SCREEN_QUERY = '(max-width: 640px)';
+
+const matchesSmallScreen = () => (
+  typeof window !== 'undefined' && window.matchMedia(SMALL_SCREEN_QUERY).matches
+);
+
 const SiteMascot = () => {
   const location = useLocation();
   const bookingUrl = useBookingUrl();
   const [enabled] = useState(canAnimate);
   const [mode, setMode] = useState('idle');
+  const [isSmallScreen, setIsSmallScreen] = useState(matchesSmallScreen);
   const lastSectionRef = useRef(null);
   const timersRef = useRef([]);
 
@@ -65,18 +72,17 @@ const SiteMascot = () => {
 
   useEffect(() => () => clearTimers(), [clearTimers]);
 
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const mql = window.matchMedia(SMALL_SCREEN_QUERY);
+    const handleChange = (event) => setIsSmallScreen(event.matches);
+    mql.addEventListener('change', handleChange);
+    return () => mql.removeEventListener('change', handleChange);
+  }, [enabled]);
+
   if (!enabled) return null;
 
-  return (
-    <div className={`site-mascot site-mascot--${mode}`}>
-      {mode === 'greeting' ? (
-        <div className="site-mascot-bubble" role="status">
-          <span>{GREETING_TEXT}</span>
-          <Link to={bookingUrl} className="site-mascot-bubble-cta">
-            Book Now
-          </Link>
-        </div>
-      ) : null}
+  const stage = (
       <div className="site-mascot-stage" aria-hidden="true">
         <div className="site-mascot-sparkle site-mascot-sparkle-1">✦</div>
         <div className="site-mascot-sparkle site-mascot-sparkle-2">✦</div>
@@ -134,6 +140,23 @@ const SiteMascot = () => {
           </svg>
         </div>
       </div>
+  );
+
+  return (
+    <div className={`site-mascot site-mascot--${mode}`}>
+      {mode === 'greeting' && !isSmallScreen ? (
+        <div className="site-mascot-bubble" role="status">
+          <span>{GREETING_TEXT}</span>
+          <Link to={bookingUrl} className="site-mascot-bubble-cta">
+            Book Now
+          </Link>
+        </div>
+      ) : null}
+      {isSmallScreen ? (
+        <a href={bookingUrl} className="site-mascot-link" aria-label="Book Now">
+          {stage}
+        </a>
+      ) : stage}
     </div>
   );
 };
