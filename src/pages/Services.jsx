@@ -13,6 +13,20 @@ import { IN_SALON_NOTE } from '../utils/nailposMenu';
 
 const serviceKey = (service) => `${service.name}::${service.category}`;
 
+// Contextual links from NailPOS category cards to the matching service guide.
+const CATEGORY_GUIDES = {
+  Pedicure: {
+    lead: 'Compare every pedicure, gel on toes and kids options in our guide to a',
+    anchor: 'pedicure in Oviedo',
+    to: ROUTES.pedicure,
+  },
+  Manicure: {
+    lead: 'Classic vs gel, nail art add-ons and kids options are covered in our guide to a',
+    anchor: 'manicure in Oviedo',
+    to: ROUTES.manicure,
+  },
+};
+
 const initialCategory = () =>
   typeof window !== 'undefined' && window.matchMedia('(max-width: 719px)').matches
     ? 'Manicure'
@@ -83,6 +97,12 @@ const Services = () => {
             </Link>
           ))}
         </nav>
+        <p className="section-description services-guides-intro">
+          Planning a specific visit? Our guides to getting a{' '}
+          <Link className="content-link" to={ROUTES.pedicure}>pedicure in Oviedo</Link> and a{' '}
+          <Link className="content-link" to={ROUTES.manicure}>manicure in Oviedo</Link> compare each option, explain
+          what happens at your appointment and answer common questions.
+        </p>
         <SmartPricingMenu services={services} />
         <div className="services-toolbar reveal reveal-delay-1">
           <label className="services-mobile-picker">
@@ -119,6 +139,15 @@ const Services = () => {
                 <h3 className="section-title services-group-title">{group.category}</h3>
                 <span className="pill">{group.items.length} options</span>
               </div>
+              {CATEGORY_GUIDES[group.category] ? (
+                <p className="service-description services-group-guide">
+                  {CATEGORY_GUIDES[group.category].lead}{' '}
+                  <Link className="content-link" to={CATEGORY_GUIDES[group.category].to}>
+                    {CATEGORY_GUIDES[group.category].anchor}
+                  </Link>
+                  .
+                </p>
+              ) : null}
 
               <div className="services-items">
                 {group.items.map((service) => (

@@ -152,8 +152,9 @@ const getBreadcrumbName = (segment) => {
     'promotion-reminders': 'Promotion Reminders',
     blog: 'Blog',
     contact: 'Contact',
-    'pedicure-oviedo-fl': 'Pedicures in Oviedo, FL',
-    'manicure-oviedo-fl': 'Manicures in Oviedo, FL',
+    // Keep in sync with the visible H1/breadcrumb (src/data/servicePages.js `h1`).
+    'pedicure-oviedo-fl': 'Pedicure in Oviedo, FL',
+    'manicure-oviedo-fl': 'Manicure in Oviedo, FL',
     'gel-nails-oviedo-fl': 'Gel Nails in Oviedo, FL',
     'acrylic-nails-oviedo-fl': 'Acrylic Nails in Oviedo, FL',
     'dip-powder-nails-oviedo-fl': 'Dip Powder Nails in Oviedo, FL',

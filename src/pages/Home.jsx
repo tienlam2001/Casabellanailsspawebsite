@@ -507,6 +507,8 @@ const Home = () => {
             </h2>
             <p className="section-description" style={{ marginTop: '0.5rem' }}>
               Classic and gel manicures, acrylic full sets, acrylic fills, dip powder, builder gel, Gel-X extensions, French tips, chrome, cat eye finishes, and custom nail art for Oviedo and Orlando-area guests.
+              {' '}Compare classic and gel options in our guide to getting a{' '}
+              <Link className="content-link" to={ROUTES.manicure}>manicure in Oviedo</Link>.
             </p>
           </Card>
           <Card className="reveal reveal-delay-1">
@@ -515,6 +517,8 @@ const Home = () => {
             </h2>
             <p className="section-description" style={{ marginTop: '0.5rem' }}>
               Classic, Deluxe, Organic, Collagen, and Golden pedicures, plus Premium and Hurricane pedicures in the salon, with gel polish and massage add-ons.
+              {' '}See what each option includes in our guide to getting a{' '}
+              <Link className="content-link" to={ROUTES.pedicure}>pedicure in Oviedo</Link>.
             </p>
           </Card>
           <Card className="reveal reveal-delay-2">

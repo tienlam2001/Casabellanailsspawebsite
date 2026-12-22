@@ -6,8 +6,14 @@
  * and the page reads the numbers from it. Names missing from the menu are not rendered.
  * `inSalonOnly: true` on a group marks every item in it as an in-salon add-on.
  * The visible FAQ text is also used verbatim for the FAQPage JSON-LD.
+ *
+ * Rich text: a paragraph, list item or step can be a string, an array of parts
+ * (strings, `link(to, text)` for internal links, `{ href, text }` for external links),
+ * or a function `({ menu, hours }) => string | parts` for copy that quotes NailPOS
+ * durations or the live hours. FAQ answers must resolve to plain strings.
  */
 import ROUTES from '../constants/routes';
+import { findService, getCategory } from '../utils/nailposMenu';
 
 export const BOOKING_FAQ_ANSWER =
   'You can book online any time or call (321) 444-6297; walk-ins are welcome when a technician is available.';
@@ -21,6 +27,63 @@ export const BOOKING_PARAGRAPH =
 export const PRICE_NOTE =
   'Prices are starting prices from our salon menu, the same menu used for online booking, and can vary with length, design and add-ons.';
 
+export const SALON_ADDRESS = '2871 Clayton Crossing Way #1033, Oviedo, FL 32765';
+// Same Google Maps directions link as the site header (src/components/DirectionsHeader.jsx).
+export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SALON_ADDRESS)}`;
+
+export const LOCATION_PARAGRAPH =
+  'Casabella Nails & Spa is at 2871 Clayton Crossing Way #1033, Oviedo, FL 32765, inside the Clayton Crossing shopping center near SR 426 and SR 417. The shopping center has parking. Use Get Directions to open turn-by-turn directions in Google Maps, or call (321) 444-6297 if you need help finding us.';
+
+// Same list as the Services page CTA.
+export const AREAS_SERVED_TEXT =
+  'Oviedo, Winter Springs, Chuluota, Geneva, Orlando and nearby Seminole County communities';
+
+const DIRECTIONS_FAQ_ANSWER =
+  'We are in the Clayton Crossing shopping center near SR 426 and SR 417, and the shopping center has parking. Use the Get Directions link on this page to open directions in Google Maps, or call (321) 444-6297 if you need help finding us.';
+
+export const link = (to, text) => ({ to, text });
+
+/** Approximate minutes for a NailPOS service, or null if it is not on the menu. */
+const minutesOf = (menu, name) => findService(menu, name)?.durationMinutes || null;
+
+/** "the Classic Pedicure is about 30 minutes, the Deluxe Pedicure about 45 minutes and ..." */
+const durationList = (menu, names) => {
+  const parts = names
+    .map((name) => [name, minutesOf(menu, name)])
+    .filter(([, minutes]) => minutes)
+    .map(([name, minutes], index) => `the ${name} ${index === 0 ? 'is ' : ''}about ${minutes} minutes`);
+  if (parts.length < 2) return parts.join('');
+  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+};
+
+/** "about 60 to 90 minutes" across a NailPOS category, or '' if it has no durations. */
+const categoryDurationRange = (menu, category) => {
+  const minutes = (getCategory(menu, category)?.services || [])
+    .map((service) => service.durationMinutes)
+    .filter(Boolean);
+  if (!minutes.length) return '';
+  const low = Math.min(...minutes);
+  const high = Math.max(...minutes);
+  return low === high ? `about ${low} minutes` : `about ${low} to ${high} minutes`;
+};
+
+const named = (menu, name) => {
+  const minutes = minutesOf(menu, name);
+  return minutes ? `${name} (about ${minutes} minutes)` : name;
+};
+
+const combosDuration = (menu) => {
+  const range = categoryDurationRange(menu, 'Mani + Pedi Combos');
+  return range ? ` Combos take ${range}, depending on the pedicure and manicure you choose.` : '';
+};
+
+/** "Mon 11:00a – 7:00p, Tue–Fri 9:30a – 7:00p, ..." from the same rows the hours list renders. */
+const hoursAnswer = ({ hourRows = [], hours = {} }) => {
+  const list = hourRows.map((row) => `${row.label} ${row.value}`).join(', ');
+  const note = hours.note ? ` ${hours.note}` : '';
+  return `Our hours are ${list}.${note} You can book online any time, even when the salon is closed.`;
+};
+
 const servicePages = [
   {
     key: 'pedicure',
@@ -28,13 +91,17 @@ const servicePages = [
     navLabel: 'Pedicures',
     linkText: 'Pedicures in Oviedo',
     cardText: 'Classic to spa pedicures, kids pedicures and mani + pedi combos.',
-    title: 'Pedicure in Oviedo, FL',
+    title: 'Pedicure Oviedo, FL',
     metaDescription:
       'Book a pedicure in Oviedo, FL at Casabella Nails & Spa. Classic, deluxe, collagen, organic and golden pedicures, kids pedicures and mani-pedi combos.',
-    h1: 'Pedicures in Oviedo, FL',
+    h1: 'Pedicure in Oviedo, FL',
     serviceType: 'Pedicure',
     schemaName: 'Pedicure',
+    priceTitle: 'Pedicure prices',
+    faqTitle: 'Pedicure questions',
+    localDetails: true,
     intro: [
+      'Casabella Nails & Spa offers classic and spa pedicures, gel polish for toes, kids pedicures and mani + pedi combos in Oviedo, FL. We are at 2871 Clayton Crossing Way #1033 in the Clayton Crossing shopping center, near SR 426 and SR 417. Book online any time, call (321) 444-6297 or walk in when a technician is available.',
       'A pedicure is a care appointment for your feet and toenails: a warm soak, nail trimming and shaping, cuticle care, smoothing of rough skin, a relaxing massage and a polish finish. At Casabella Nails & Spa you can choose a quick classic pedicure or a more involved spa pedicure, and you can finish with gel polish if you like a glossy color that is cured under a lamp.',
     ],
     sections: [
@@ -45,9 +112,83 @@ const servicePages = [
         ],
       },
       {
-        heading: 'Choosing between pedicure options',
+        heading: 'Compare pedicure options',
         paragraphs: [
-          'The Classic Pedicure covers the essentials and suits regular upkeep. The Deluxe Pedicure adds more time for exfoliation and relaxation. The Collagen, Organic and Golden Pedicures are fuller spa experiences with additional treatment steps, which is why they take longer and start at a higher price. If you want fingers and toes done in one visit, a mani + pedi combo pairs a pedicure with a classic or gel manicure. Kids pedicures are on the menu for younger guests, too. The Premium and Hurricane Pedicures are offered in the salon; ask for them at your visit.',
+          'Every pedicure on our menu covers the core steps: a soak, nail and cuticle care, smoothing, a massage and polish. Moving up from the Classic adds time and extra treatment steps. The details below come from the same salon menu used for online booking, and times are approximate.',
+        ],
+        compare: [
+          { service: 'Classic Pedicure', text: 'Covers the essentials and suits regular upkeep.' },
+          {
+            service: 'Deluxe Pedicure',
+            text: 'A step up from the Classic when you want more exfoliation, moisture and relaxation.',
+          },
+          {
+            service: 'Organic Pedicure',
+            text: 'A fuller spa pedicure made with organic products for a fresh feel.',
+          },
+          {
+            service: 'Collagen Pedicure',
+            text: 'A fuller spa pedicure built around a moisturizing collagen treatment.',
+          },
+          {
+            service: 'Golden Pedicure',
+            text: 'Our golden spa treatment, for when you want plenty of time to relax.',
+          },
+          {
+            service: 'Premium Pedicure',
+            text: 'Offered in the salon rather than online; ask for it at your visit.',
+          },
+          {
+            service: 'Hurricane Pedicure',
+            text: 'Offered in the salon rather than online; ask your technician what it includes at your visit.',
+          },
+        ],
+        closing: [
+          'Not sure which one to choose? Tell your technician how your feet feel and how much time you have, and they can suggest an option. Starting prices for each pedicure are in the price table on this page.',
+        ],
+      },
+      {
+        heading: 'Gel pedicure: gel polish on your toes',
+        paragraphs: [
+          'A pedicure can be finished with gel polish instead of regular polish. Gel goes on in thin coats and each coat is cured under a lamp, so your toes are dry before you leave and you can slip closed shoes back on right away. The finish is smooth and glossy.',
+          'Gel on toes is added in the salon with the Pedi Gel Polish add-on, so mention it to your technician at your visit; it is listed with the in-salon pedicure add-ons in the price table on this page. Younger guests can book the Kids Gel Pedicure online.',
+          'When you are ready for a new color, have gel removed at the salon. Gel should be soaked off rather than peeled, which is gentler on the natural nail. Other in-salon pedicure add-ons include paraffin, hot stone, extra massage time and callus removal.',
+        ],
+      },
+      {
+        heading: 'Kids pedicures',
+        paragraphs: [
+          ({ menu }) =>
+            `Kids pedicures give younger guests clean, tidy toes and a fun color in a shorter appointment. The ${named(menu, 'Kids Pedicure')} and ${named(menu, 'Kids Gel Pedicure')} are on our online booking menu, and a Kids Polish Change for feet is available too.`,
+          'If you are booking for yourself and a child, mention it when you book or call so we can plan your visit.',
+        ],
+      },
+      {
+        heading: 'Mani + pedi combos',
+        paragraphs: [
+          ({ menu }) => [
+            `Want hands and feet done in one visit? Our Mani + Pedi Combos pair a Classic, Deluxe, Organic, Collagen or Golden Pedicure with a classic or gel manicure, and they can be booked online. Combos with the Premium or Hurricane Pedicure are offered in the salon.${combosDuration(menu)} To learn more about the hand side of the appointment, read our guide to getting a `,
+            link(ROUTES.manicure, 'manicure in Oviedo'),
+            '.',
+          ],
+        ],
+      },
+      {
+        heading: 'What to expect at your visit',
+        steps: [
+          'Book online, call (321) 444-6297 or walk in when a technician is available.',
+          'When you arrive, choose your polish color and let us know about any in-salon add-ons, such as gel polish on your toes.',
+          'Settle into a pedicure chair for a warm foot soak.',
+          'Your technician trims and shapes your nails, tidies the cuticles and smooths rough skin.',
+          'Depending on the pedicure you chose, a scrub, mask, hot towels and a massage follow.',
+          'Regular polish or gel polish finishes the service. Gel is cured under a lamp; regular polish needs a little time to dry, so open-toe shoes help.',
+        ],
+        images: [
+          {
+            key: 'pedicureArea',
+            alt: 'Pedicure area inside Casabella Nails & Spa in Oviedo, FL, with pedicure chairs along both sides of the salon',
+            caption: 'Pedicure chairs line both sides of our Oviedo salon.',
+          },
         ],
       },
       {
@@ -67,9 +208,16 @@ const servicePages = [
         ],
       },
     ],
+    areasText: [
+      `Guests visit us for a pedicure from ${AREAS_SERVED_TEXT}. If you are coming from Winter Springs, Chuluota, Geneva or Orlando, the salon is near SR 426 and SR 417 in the Clayton Crossing shopping center.`,
+    ],
     priceGroups: [
       { category: 'Pedicure' },
-      { category: 'Kids', services: ['Kids Pedicure', 'Kids Gel Pedicure'], heading: 'Kids Pedicures' },
+      {
+        category: 'Kids',
+        services: ['Kids Pedicure', 'Kids Gel Pedicure', 'Kids Polish Change - Feet'],
+        heading: 'Kids Pedicures',
+      },
       { category: 'Mani + Pedi Combos' },
       { category: 'Pedicure Add-Ons', inSalonOnly: true },
     ],
@@ -85,17 +233,46 @@ const servicePages = [
       {
         question: 'What is the difference between the pedicure options?',
         answer:
-          'Every pedicure includes the core steps: soak, nail and cuticle care, smoothing, massage and polish. Moving from Classic to Deluxe, Collagen, Organic or Golden adds more time and extra spa treatment steps. Starting prices for each option are listed on this page.',
+          'Every pedicure includes the core steps: soak, nail and cuticle care, smoothing, massage and polish. Moving from Classic to Deluxe, Organic, Collagen or Golden adds more time and extra spa treatment steps. The Premium and Hurricane Pedicures are offered in the salon. Starting prices for each option are listed on this page.',
       },
       {
         question: 'Can I get gel polish on my toes?',
         answer:
-          'Yes. Gel polish can be added to a pedicure, and younger guests can book the Kids Gel Pedicure. Gel is cured under a lamp, so it is dry before you leave.',
+          'Yes. Gel polish can be added to a pedicure in the salon with the Pedi Gel Polish add-on; just ask your technician at your visit. Younger guests can book the Kids Gel Pedicure online. Gel is cured under a lamp, so it is dry before you leave.',
+      },
+      {
+        question: 'How long does a pedicure take?',
+        answer: ({ menu }) =>
+          `Times from our menu are approximate: ${durationList(menu, [
+            'Classic Pedicure',
+            'Deluxe Pedicure',
+            'Organic Pedicure',
+            'Collagen Pedicure',
+            'Golden Pedicure',
+          ])}.${combosDuration(menu)} Add-ons can add a little time.`,
+      },
+      {
+        question: 'Do you offer pedicures for kids?',
+        answer:
+          'Yes. The Kids Pedicure and Kids Gel Pedicure are on our online booking menu, and a Kids Polish Change for feet is available too. Their starting prices are listed on this page.',
       },
       {
         question: 'Can I book a manicure and pedicure together?',
+        answer: ({ menu }) =>
+          `Yes. Our Mani + Pedi Combos pair a pedicure with a classic or gel manicure in one appointment, and you can book them online.${combosDuration(menu)}`,
+      },
+      {
+        question: 'What should I do before my pedicure?',
         answer:
-          'Yes. Our Mani + Pedi Combos pair a pedicure with a classic or gel manicure in one appointment, and you can book them online.',
+          'Skip shaving your legs right before your visit, and wear or bring open-toe sandals if you are getting regular polish. Let your technician know about cuts, irritation or foot conditions before the service starts.',
+      },
+      {
+        question: 'What are your hours?',
+        answer: hoursAnswer,
+      },
+      {
+        question: 'How do I get to the salon, and is there parking?',
+        answer: DIRECTIONS_FAQ_ANSWER,
       },
     ],
   },
@@ -105,13 +282,17 @@ const servicePages = [
     navLabel: 'Manicures',
     linkText: 'Manicures in Oviedo',
     cardText: 'Classic and gel manicures for natural nails, plus kids manicures.',
-    title: 'Manicure in Oviedo, FL',
+    title: 'Manicure Oviedo, FL',
     metaDescription:
       'Manicures in Oviedo, FL at Casabella Nails & Spa: classic and gel manicures, kids manicures and mani-pedi combos. See starting prices and book online.',
-    h1: 'Manicures in Oviedo, FL',
+    h1: 'Manicure in Oviedo, FL',
     serviceType: 'Manicure',
     schemaName: 'Manicure',
+    priceTitle: 'Manicure prices',
+    faqTitle: 'Manicure questions',
+    localDetails: true,
     intro: [
+      'Casabella Nails & Spa offers classic and gel manicures, kids manicures, in-salon nail art and mani + pedi combos in Oviedo, FL. Find us at 2871 Clayton Crossing Way #1033 in the Clayton Crossing shopping center, near SR 426 and SR 417. Book online any time, call (321) 444-6297 or walk in when a technician is available.',
       'A manicure keeps your natural nails tidy and polished. It covers shaping, cuticle care, hand care and a color of your choice, and it is the simplest way to keep your hands looking cared for. At Casabella Nails & Spa you can choose a classic manicure with regular polish or a gel manicure with polish that is cured under a lamp.',
     ],
     sections: [
@@ -122,9 +303,83 @@ const servicePages = [
         ],
       },
       {
-        heading: 'Classic or gel manicure?',
+        heading: 'Classic vs gel manicure',
         paragraphs: [
-          'A classic manicure uses regular polish, which is easy to remove at home and works well if you like to change colors often. A gel manicure starts at a slightly higher price and takes a little longer, but it is fully dry when you leave and has a glossy finish. Gel needs to be soaked off properly, so it is best removed at the salon rather than peeled. If you also want your toes done, a mani + pedi combo books both services together, and kids manicures and kids gel manicures are available for younger guests.',
+          'Both manicures start with the same shaping, cuticle care and hand care. The difference is the polish, and the few extra minutes gel takes to cure. Times below are approximate and come from the same salon menu used for online booking.',
+        ],
+        compare: [
+          {
+            service: 'Classic Manicure',
+            text: 'Finished with regular polish that air-dries. It is easy to remove at home, which works well if you like to change colors often. Give it extra time to set before you dig in a bag or handle keys.',
+          },
+          {
+            service: 'Gel Manicure',
+            text: 'Finished with gel polish that is cured under a lamp, so your nails are fully dry when you leave and have a glossy finish. It starts at a slightly higher price than a classic manicure. Gel needs to be soaked off properly, so it is best removed at the salon rather than peeled.',
+          },
+        ],
+        closing: ['Starting prices for both are in the price table on this page.'],
+      },
+      {
+        heading: 'Builder gel, Gel-X, dip and acrylic: related options',
+        paragraphs: [
+          [
+            'A manicure adds color to your natural nails without adding length or thickness. If you want more structure or length, there are related services. Builder gel is shaped over the natural nail for added structure, and Gel-X uses soft gel tips to add length; both are explained in our guide to ',
+            link(ROUTES.gelNails, 'gel nails and Gel-X in Oviedo'),
+            '.',
+          ],
+          [
+            'Dip powder layers colored powder over your natural nails without a curing lamp; see ',
+            link(ROUTES.dipPowderNails, 'dip powder nails in Oviedo'),
+            '. For added length and a firm base for nail art, compare ',
+            link(ROUTES.acrylicNails, 'acrylic nails in Oviedo'),
+            '. Your technician can help you choose at your visit.',
+          ],
+        ],
+      },
+      {
+        heading: 'Nail art add-ons',
+        paragraphs: [
+          'Any manicure can be personalized with nail art in the salon. Add-ons include a French tip, chrome, cat eye, airbrush ombre, nail design and custom design, plus a buff shine for bare nails. These are added at your visit rather than booked online, so tell your technician what you have in mind; a photo helps.',
+          'Design work is priced by detail, so the final price can be higher than the starting price. Starting prices for these in-salon add-ons are in the price table on this page.',
+        ],
+        images: [
+          {
+            key: 'nailArtShort',
+            alt: 'Short rounded nails with hand-painted smiley face, sun, flame and checkerboard nail art',
+          },
+          {
+            key: 'nailArtFrench',
+            alt: 'Long square nails with pink French tips and hand-painted white flower nail art',
+          },
+        ],
+      },
+      {
+        heading: 'Kids manicures',
+        paragraphs: [
+          ({ menu }) =>
+            `Kids manicures give younger guests neat nails and a fun color in a short appointment. The ${named(menu, 'Kids Manicure')} and ${named(menu, 'Kids Gel Manicure')} are on our online booking menu, along with a Kids Polish Change and Kids Gel Polish for hands.`,
+          'If you are booking for yourself and a child, mention it when you book or call so we can plan your visit.',
+        ],
+      },
+      {
+        heading: 'Mani + pedi combos',
+        paragraphs: [
+          ({ menu }) => [
+            `Our Mani + Pedi Combos pair a classic or gel manicure with a pedicure in one appointment. Combos with the Classic, Deluxe, Organic, Collagen or Golden Pedicure can be booked online, and combos with the Premium or Hurricane Pedicure are offered in the salon.${combosDuration(menu)} To compare the pedicure options, read our guide to getting a `,
+            link(ROUTES.pedicure, 'pedicure in Oviedo'),
+            '.',
+          ],
+        ],
+      },
+      {
+        heading: 'What to expect at your visit',
+        steps: [
+          'Book online, call (321) 444-6297 or walk in when a technician is available.',
+          'When you arrive, choose your polish color and let your technician know about any nail art you would like.',
+          'Old polish is removed, then your nails are trimmed and filed to the shape you want.',
+          'Cuticles are softened and neatened, and your hands are moisturized with a short massage.',
+          'Color goes on in thin coats; for gel, each coat is cured under a lamp.',
+          'A top coat seals the color. Regular polish needs a little time to set before you leave.',
         ],
       },
       {
@@ -144,10 +399,23 @@ const servicePages = [
         ],
       },
     ],
+    areasText: [
+      `Guests visit us for a manicure from ${AREAS_SERVED_TEXT}. If you are coming from Winter Springs, Chuluota, Geneva or Orlando, the salon is near SR 426 and SR 417 in the Clayton Crossing shopping center.`,
+    ],
     priceGroups: [
       { category: 'Manicure' },
-      { category: 'Kids', services: ['Kids Manicure', 'Kids Gel Manicure'], heading: 'Kids Manicures' },
+      {
+        category: 'Kids',
+        services: ['Kids Manicure', 'Kids Gel Manicure', 'Kids Polish Change - Hands', 'Kids Gel Polish - Hands'],
+        heading: 'Kids Manicures',
+      },
       { category: 'Mani + Pedi Combos' },
+      {
+        category: 'Add-Ons (Hands)',
+        services: ['French Tip', 'Chrome', 'Cat Eye - Hands', 'Airbrush Ombre', 'Nail Design', 'Custom Design', 'Buff Shine'],
+        heading: 'Nail Art Add-Ons',
+        inSalonOnly: true,
+      },
     ],
     faqs: [
       {
@@ -164,14 +432,37 @@ const servicePages = [
           'A classic manicure finishes with regular polish that air-dries. A gel manicure uses gel polish cured under a lamp, so it is dry when you leave and has a glossy finish. Gel should be soaked off at the salon rather than peeled.',
       },
       {
+        question: 'How long does a manicure take?',
+        answer: ({ menu }) =>
+          `Times from our menu are approximate: ${durationList(menu, ['Classic Manicure', 'Gel Manicure'])}. Nail art add-ons can add time.${combosDuration(menu)}`,
+      },
+      {
         question: 'Do you offer manicures for kids?',
         answer:
-          'Yes. The Kids Manicure and Kids Gel Manicure are on our online booking menu, and their starting prices are listed on this page.',
+          'Yes. The Kids Manicure and Kids Gel Manicure are on our online booking menu, along with a Kids Polish Change and Kids Gel Polish for hands. Their starting prices are listed on this page.',
       },
       {
         question: 'Can I add nail art to my manicure?',
         answer:
-          'Yes. Ask your technician about options such as French tips, chrome or cat eye finishes. Design work is priced by detail, so the final price can be higher than the starting price.',
+          'Yes. Nail art such as a French tip, chrome, cat eye, airbrush ombre or a custom design is added in the salon at your visit rather than booked online. Design work is priced by detail, so the final price can be higher than the starting price.',
+      },
+      {
+        question: 'Should I get builder gel, Gel-X or dip instead of a manicure?',
+        answer:
+          'A manicure adds color to your natural nails without adding length. Builder gel adds structure, Gel-X adds length with soft gel tips, and dip powder is applied without a curing lamp. Each has its own guide, linked on this page, and your technician can help you choose.',
+      },
+      {
+        question: 'Can I book a manicure and pedicure together?',
+        answer: ({ menu }) =>
+          `Yes. Our Mani + Pedi Combos pair a classic or gel manicure with a pedicure in one appointment, and you can book them online.${combosDuration(menu)}`,
+      },
+      {
+        question: 'What are your hours?',
+        answer: hoursAnswer,
+      },
+      {
+        question: 'How do I get to the salon, and is there parking?',
+        answer: DIRECTIONS_FAQ_ANSWER,
       },
     ],
   },

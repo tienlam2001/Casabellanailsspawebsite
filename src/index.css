@@ -3939,3 +3939,87 @@ img {
   color: var(--gold-500);
   border-color: rgba(217, 168, 78, 0.55);
 }
+
+.service-landing-card .section-description a,
+.content-link {
+  color: var(--gold-500);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.service-compare {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.service-compare-item {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.service-compare-item .section-description {
+  margin-top: 0.35rem;
+}
+
+.service-compare-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(76, 85, 99, 0.9);
+}
+
+.service-landing-steps {
+  padding-left: 1.4rem;
+}
+
+.service-figures {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+.service-figures-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-figure {
+  margin: 0;
+}
+
+.service-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: rgba(216, 182, 103, 0.12);
+}
+
+.service-figure figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: rgba(76, 85, 99, 0.95);
+}
+
+.services-guides-intro {
+  margin: 0;
+  max-width: 880px;
+}
+
+.services-group-guide {
+  margin: 0.35rem 0 0.75rem;
+}
+
+.related-services {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.related-services h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}

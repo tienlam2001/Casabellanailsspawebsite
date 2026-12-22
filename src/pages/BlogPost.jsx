@@ -8,6 +8,14 @@ import { setArticleJsonLd, setPageSeo } from '../utils/seo';
 import useBlogPosts from '../hooks/useBlogPosts';
 import useBookingUrl from '../hooks/useBookingUrl';
 
+const RELATED_SERVICES = [
+  { to: ROUTES.pedicure, text: 'pedicure in Oviedo' },
+  { to: ROUTES.manicure, text: 'manicure in Oviedo' },
+  { to: ROUTES.gelNails, text: 'gel nails in Oviedo' },
+  { to: ROUTES.acrylicNails, text: 'acrylic nails in Oviedo' },
+  { to: ROUTES.dipPowderNails, text: 'dip powder nails in Oviedo' },
+];
+
 const renderContent = (content) => {
   const lines = content.split('\n');
   const blocks = [];
@@ -109,6 +117,18 @@ const BlogPost = () => {
               );
             })}
           </div>
+        </Card>
+
+        {/* Rendered for every post, whether it came from Firestore or the posts.json fallback. */}
+        <Card className="related-services">
+          <h2 className="section-title">Related services</h2>
+          <ul className="service-related-links">
+            {RELATED_SERVICES.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to}>{item.text}</Link>
+              </li>
+            ))}
+          </ul>
         </Card>
 
         <div className="card" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
